@@ -47,5 +47,5 @@ for(const f of ["index.html","about.html","contact.html","support.html","privacy
  ok(html.includes('src="./chatbot.js?v=9"'),`chatbot on ${f}`);
 }
 const sw=fs.readFileSync(new URL("../public/sw.js",import.meta.url),"utf8");
-ok(sw.includes("veilpay-v13")&&sw.includes('"./chatbot.js?v=9"')&&sw.includes('url.pathname.endsWith("/chatbot.js")'),"chatbot cached v9");
+ok(sw.includes("veilpay-v14")&&sw.includes('"./chatbot.js?v=9"')&&sw.includes('url.pathname.endsWith("/chatbot.js")'),"chatbot cached v9");
 console.log(`chatbot: ${n} checks passed`);
