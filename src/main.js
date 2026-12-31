@@ -12,6 +12,7 @@ import { copyText, shareText } from "./clipboard.js";
 import { normalizeSdkState, isSdkReady, sdkStatusView } from "./sdk-state.js";
 import { NOTIFICATION_STORAGE_KEY, addNotification, unreadCount, markNotificationRead, markAllRead, clearNotifications, serializeNotifications, parseNotifications, receiverPaymentNotification, receiverConfirmedNotification, senderSentNotification, withdrawNotification, addressClosedNotification, sampleNotifications, SAMPLE_NOTIFICATIONS_SEEDED_KEY } from "./notifications.js";
 import { icon, iconText, escapeHtml } from "./icons.js";
+import { animateEnter, animatePanel, animatePop, flashCopy, initFaqMotion, initHeroReveal, rollNumber, staggerChildren, withButtonBusy } from "./motion-system.js";
 import { PWA_DISMISSED_KEY, installState, isIosDevice, isStandalone, registerServiceWorker } from "./pwa.js";
 import { initSdk, createUserKeyring, getPayAddressFromKeyring, isValidPayAddress, toUserKeyringJson, fromUserKeyringJson } from "@anomaorg/anoma-app-sdk";
 
@@ -87,6 +88,7 @@ function hideQrPanel(id) { renderQrPanel(id, ""); const panel = $(id); if (panel
 async function qrPanelCopy(id, what) {
   const panel = $(id);
   const result = await copyText(panel?.dataset.qrText || "", { clipboard: navigator.clipboard, fallbackCopy: fallbackCopyText, what });
+  if (result.ok) flashCopy(document.querySelector(`#${id}-copy`));
   showReceiptResult(`${id}-result`, result);
 }
 async function qrPanelShare(id, what, title) {
@@ -231,6 +233,9 @@ function showView(view) {
   for (const [id, v] of [["nav-home", "home"], ["nav-send", "send"], ["nav-receive", "receive"]]) {
     if (view === v) $(id).setAttribute("aria-current", "page"); else $(id).removeAttribute("aria-current");
   }
+  const activeView = $(view === "home" ? "home-view" : view === "send" ? "sender-view" : "receiver-view");
+  animateEnter(activeView, { y: 12 });
+  if (view === "home") staggerChildren(activeView, ".role-banner, .step");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -244,6 +249,10 @@ function setTutorialOpen(open, { scroll = true } = {}) {
   $("tutorial-open").setAttribute("aria-expanded", String(tutorialOpen));
   $("tutorial-open").innerHTML = tutorialOpen ? `<span class="ic" aria-hidden="true">${icon("x")}</span>Close guide` : `<span class="ic" aria-hidden="true">${icon("book")}</span>Guide`;
   $("tutorial-open").setAttribute("aria-label", tutorialOpen ? "Close tutorial" : "How VeilPay works · Tutorial");
+  if (tutorialOpen) {
+    animateEnter($("tutorial"), { y: 12 });
+    staggerChildren($("tutorial"), ".tut-tab");
+  }
   if (!scroll) return;
   if (tutorialOpen) $("tutorial").scrollIntoView({ behavior: "smooth", block: "start" });
   else { $("tutorial-open").scrollIntoView({ behavior: "smooth", block: "center" }); $("tutorial-open").focus({ preventScroll: true }); }
@@ -254,6 +263,10 @@ function selectTutorialSegment(tab) {
     btn.setAttribute("aria-selected", String(s.selected));
     btn.tabIndex = s.tabIndex;
     $(`tut-panel-${s.name}`).hidden = s.panelHidden;
+    if (s.selected) {
+      animateEnter($(`tut-panel-${s.name}`), { y: 8 });
+      staggerChildren($(`tut-panel-${s.name}`), "li, .tut-box");
+    }
   }
 }
 $("tutorial-open").addEventListener("click", () => setTutorialOpen(nextTutorialOpen(tutorialOpen, "toggle")));
@@ -269,6 +282,10 @@ function setFaqOpen(open, { scroll = true } = {}) {
   $("faq").hidden = !faqOpen;
   $("faq-open").setAttribute("aria-expanded", String(faqOpen));
   $("faq-open").innerHTML = faqOpen ? `<span class="ic" aria-hidden="true">${icon("x")}</span>Close FAQ` : `<span class="ic" aria-hidden="true">${icon("help")}</span>FAQ`;
+  if (faqOpen) {
+    animateEnter($("faq"), { y: 12 });
+    staggerChildren($("faq"), "details");
+  }
   if (!scroll) return;
   if (faqOpen) $("faq").scrollIntoView({ behavior: "smooth", block: "start" });
   else { $("faq-open").scrollIntoView({ behavior: "smooth", block: "center" }); $("faq-open").focus({ preventScroll: true }); }
@@ -297,7 +314,7 @@ function renderNotifications() {
   const unread = unreadCount(notifications);
   const badge = $("notif-badge");
   badge.hidden = unread === 0;
-  badge.textContent = String(unread); // exact unread count
+  rollNumber(badge, unread, { label: `${unread} unread notifications` }); // exact unread count
   $("notif-open").setAttribute("aria-label", unread ? `Open notifications, ${unread} unread` : "Open notifications");
   const list = $("notif-list");
   list.innerHTML = "";
@@ -344,6 +361,7 @@ function renderNotifications() {
 function notify(notification) {
   notifications = addNotification(notifications, notification);
   saveNotifications(); renderNotifications();
+  animatePop($("notif-badge"));
 }
 function setNotificationsOpen(open) {
   // Overlay side drawer: fixed position + backdrop, so opening it never
@@ -356,6 +374,8 @@ function setNotificationsOpen(open) {
   $("notif-open").setAttribute("aria-expanded", String(notificationsOpen));
   $("notif-open").setAttribute("aria-label", notificationsOpen ? "Close notifications" : "Open notifications");
   if (notificationsOpen) {
+    animatePanel($("notifications"), { from: "right" });
+    staggerChildren($("notifications"), ".notif-item");
     const back = document.querySelector(".notif-back");
     if (back) back.focus({ preventScroll: true });
   } else {
@@ -477,6 +497,7 @@ $("create-keyring").addEventListener("click", () => {
 });
 
 $("download-backup").addEventListener("click", async () => {
+  await withButtonBusy($("download-backup"), "Locking backup", async () => {
   try {
     const file = await encryptBackup(
       { keyring: toUserKeyringJson(keyring), payAddress: myPayAddress, mode: "persistent", created: new Date().toISOString() },
@@ -486,9 +507,11 @@ $("download-backup").addEventListener("click", async () => {
     a.download = "veilpay-backup.json"; a.click(); URL.revokeObjectURL(a.href);
     okLine("backup-result", "Password-locked backup downloaded (encrypted backup, AES-GCM). Keep it safely — inside is your real private key (SDK keyring), locked by your password.");
   } catch (e) { errLine("backup-result", e.message); }
+  });
 });
 
 $("restore-backup").addEventListener("click", async () => {
+  await withButtonBusy($("restore-backup"), "Restoring", async () => {
   try {
     const f = $("restore-file").files[0];
     if (!f) throw new Error("Choose a backup file first");
@@ -502,6 +525,7 @@ $("restore-backup").addEventListener("click", async () => {
     setStatus("waiting");
     okLine("backup-result", "Private key brought back (keyring restored). This is the same reusable receiving address (Persistent) from your backup.");
   } catch (e) { errLine("backup-result", e.message); }
+  });
 });
 
 $("validate").addEventListener("click", () => {
@@ -511,6 +535,7 @@ $("validate").addEventListener("click", () => {
 });
 
 $("make-invoice").addEventListener("click", async () => {
+  await withButtonBusy($("make-invoice"), "Creating link", async () => {
   const intent = { to: $("to").value.trim(), amount: $("amount").value, token: $("token").value, note: $("note").value.trim(), created: new Date().toISOString() };
   const errors = validateIntent(intent);
   if (sdkReady() && intent.to && !isValidPayAddress(intent.to)) errors.push("Receiver’s receiving address fails the safety check (checksum)");
@@ -529,11 +554,13 @@ $("make-invoice").addEventListener("click", async () => {
   $("copy-link").disabled = false; $("simulate").disabled = false;
   window._intent = intent; window._commitment = commitment;
   clearReceipt(""); $("receipt").textContent = "Receiver confirmation practice receipt appears here only after you confirm you received the payment."; $("disclose").disabled = true;
+  animateEnter($("invoice-qr"), { y: 8 });
+  });
 });
 
 $("copy-link").addEventListener("click", async () => {
   const result = await copyText($("invoice-link").value, { clipboard: navigator.clipboard, fallbackCopy: fallbackCopyText, what: "payment request link" });
-  if (result.ok) $("copy-link").innerHTML = `${icon("check")} Copied`;
+  if (result.ok) { $("copy-link").innerHTML = `${icon("check")} Copied`; flashCopy($("copy-link")); }
   else errLine("invoice-result", result.message);
 });
 
@@ -634,13 +661,17 @@ async function makePracticeReceipt(targetId, kind = "sender practice receipt") {
 }
 $("sender-disclose").addEventListener("click", () => makePracticeReceipt("sender-receipt", "sender practice receipt"));
 $("copy-receipt").addEventListener("click", async () => {
-  showReceiptResult("receipt-share-result", await copyReceiptText(receiptText, copyOpts()));
+  const result = await copyReceiptText(receiptText, copyOpts());
+  showReceiptResult("receipt-share-result", result);
+  if (result.ok) flashCopy($("copy-receipt"));
 });
 $("share-receipt").addEventListener("click", async () => {
   showReceiptResult("receipt-share-result", await shareReceiptText(receiptText, { navigatorLike: navigator, copyText: (t) => copyReceiptText(t, copyOpts()) }));
 });
 $("sender-copy-receipt").addEventListener("click", async () => {
-  showReceiptResult("sender-receipt-share-result", await copyReceiptText(senderReceiptText, copyOpts()));
+  const result = await copyReceiptText(senderReceiptText, copyOpts());
+  showReceiptResult("sender-receipt-share-result", result);
+  if (result.ok) flashCopy($("sender-copy-receipt"));
 });
 $("sender-share-receipt").addEventListener("click", async () => {
   showReceiptResult("sender-receipt-share-result", await shareReceiptText(senderReceiptText, { navigatorLike: navigator, copyText: (t) => copyReceiptText(t, copyOpts()) }));
@@ -738,7 +769,7 @@ async function enterSenderView(intent, errors = []) {
   senderMode = true;
   showView("send");
   const sum = senderSummary(intent || {});
-  $("sender-amount").textContent = sum.amount || "—";
+  rollNumber($("sender-amount"), sum.amount || "—", { label: sum.amount ? `${sum.amount} ${sum.token}` : "Amount not set" });
   $("sender-token").textContent = sum.token;
   $("sender-receiver-short").textContent = sum.receiverShort || "—";
   $("sender-receiver-full").value = sum.receiverFull;
@@ -818,6 +849,8 @@ window.addEventListener("hashchange", loadInvoiceFromLink);
 // then the SDK state machine (loading disables SDK-gated buttons until
 // the one ready/failed transition renders them again).
 ensureDynamicPanels();
+initHeroReveal();
+initFaqMotion();
 syncModeSelection();
 setSdkState("loading");
 init();
