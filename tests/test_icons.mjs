@@ -41,7 +41,7 @@ ok(read("public/theme.js").includes("icons.svg#vp-sun") && read("public/theme.js
 for (const f of ["public/about.html","public/contact.html","public/support.html","public/privacy.html","public/terms.html","public/disclaimer.html"])
   ok(read(f).includes("icons.svg#vp-moon"), `legal theme icon ${f}`);
 ok(read("public/sw.js").includes('"./icons.svg"'), "icons cached in PWA shell");
-ok(read("public/sw.js").includes("veilpay-v12"), "cache bumped for icon update");
+ok(read("public/sw.js").includes("veilpay-v13"), "cache bumped for icon update");
 // Dynamic messages carry no emoji; icon is added at render time.
 for (const notif of [...sampleNotifications(), receiverPaymentNotification(50, "USDT")])
   ok(!emoji.test(notif.title + notif.message), `notification clean ${notif.title}`);
