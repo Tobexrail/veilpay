@@ -11,13 +11,13 @@
 **Design system:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) · **Motion libraries:** [MOTION-LIBRARIES.md](MOTION-LIBRARIES.md) · **Demo script:** [VIDEO-PITCH.md](VIDEO-PITCH.md)
 **Video note:** the site-hosted demo shows the current practice flow. A single final YouTube video is deliberately held until Heliax integration is tested, so there are not two conflicting videos.
 
-![VeilPay home — desktop](docs/screenshots/home-desktop.png)
+![VeilPay Sample E home — mobile](docs/screenshots/sample-e-home-mobile.png)
 
 | Mobile home | Receiver payment link + QR | Sender signed practice receipt |
 |---|---|---|
-| ![VeilPay home — mobile](docs/screenshots/home-mobile.png) | ![Receiver payment link and QR](docs/screenshots/receive-link-qr.png) | ![Sender signed practice receipt](docs/screenshots/sender-signed-practice-receipt.png) |
+| ![VeilPay Receive balance card](docs/screenshots/sample-e-receive-balance.png) | ![Receiver payment link and QR](docs/screenshots/receive-link-qr.png) | ![VeilPay activity statement](docs/screenshots/sample-e-activity.png) |
 
-Screenshots are from the rebuilt live design (31 Dec 2026). No private key, backup or password is shown.
+Screenshots are from the Sample E combined design deployed live 31 Dec 2026: payment-link keypad hero with equal sender entry, Receive private-balance card, bank-style activity statement. No private key, backup or password is shown.
 
 > Pay anyone on BNB Chain — without your amount on public display.
 
