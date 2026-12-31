@@ -2,7 +2,7 @@
 // Network-first for pages (fresh legal/app copy), cache-first for static
 // assets. Only same-origin GET requests are cached; payment links (#pay=)
 // are never sent to or stored by this worker beyond the page itself.
-const CACHE = "veilpay-v11";
+const CACHE = "veilpay-v12";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./privacy.html", "./terms.html", "./disclaimer.html", "./about.html", "./contact.html", "./support.html", "./legal.css", "./motion.css", "./theme.js", "./chatbot.js?v=9", "./icons.svg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
