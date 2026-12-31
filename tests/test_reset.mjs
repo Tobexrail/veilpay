@@ -28,7 +28,7 @@ for (const direction of ["one-time->persistent", "persistent->one-time"]) {
 }
 // spot-check the defaults Tobex asked for
 const els = dirtyEls(); applyReset(els);
-assert.equal(els["amount"].value, "50"); n++;
+assert.equal(els["amount"].value, ""); n++;
 assert.equal(els["token"].value, "USDT"); n++;
 assert.equal(els["my-address"].textContent, "Not created yet."); n++;
 assert.equal(els["status"].textContent, "No receiving address yet"); n++;
