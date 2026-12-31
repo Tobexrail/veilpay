@@ -37,7 +37,7 @@ for (const needle of [
   "sampleNotifications()", "SAMPLE · TEST ONLY",
   "SAMPLE_NOTIFICATIONS_SEEDED_KEY", "Mark this one as read",
   "markNotificationRead(notifications, n.id)",
-  'badge.textContent = String(unread); // exact unread count',
+  'rollNumber(badge, unread',
   "badge.hidden = unread === 0",
 ]) { assert(main.includes(needle), `main drawer missing ${needle}`); n++; }
 assert(!main.includes('$("notifications").scrollIntoView'), "drawer must not scroll/push page"); n++;
