@@ -11,7 +11,7 @@ for (const icon of manifest.icons) { ok(existsSync(new URL(`../public/${icon.src
 ok(manifest.icons.some(i => i.sizes === "192x192"), "192 icon");
 ok(manifest.icons.some(i => i.sizes === "512x512" && i.purpose === "maskable"), "maskable 512");
 const sw = read("public/sw.js");
-for (const s of ["veilpay-v12", "privacy.html", "manifest.webmanifest", "navigate", "same-origin".replace("same-origin","url.origin")]) ok(sw.includes(s), `sw ${s}`);
+for (const s of ["veilpay-v13", "privacy.html", "manifest.webmanifest", "navigate", "same-origin".replace("same-origin","url.origin")]) ok(sw.includes(s), `sw ${s}`);
 const index = read("public/index.html");
 for (const s of ["manifest.webmanifest", "apple-touch-icon", "install-card", "Install VeilPay", "© 2026 VeilPay", "about.html", "contact.html", "support.html", "privacy.html", "terms.html", "disclaimer.html"]) ok(index.includes(s), `index ${s}`);
 for (const page of ["privacy", "terms", "disclaimer", "about", "contact", "support"]) {
