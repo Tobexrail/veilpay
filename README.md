@@ -1,14 +1,23 @@
 # VeilPay — Private payments on BNB Chain, made easy
 
 
-Live app: https://veilpay.pages.dev · Code: https://github.com/Tobexrail/veilpay · Demo video: https://veilpay.pages.dev/veilpay-demo.mp4
+| Live app | Code | Demo (site-hosted) | Proof |
+|---|---|---|---|
+| [veilpay.pages.dev](https://veilpay.pages.dev) | [github.com/Tobexrail/veilpay](https://github.com/Tobexrail/veilpay) | [veilpay-demo.mp4](https://veilpay.pages.dev/veilpay-demo.mp4) | [proof/PROOF.md](proof/PROOF.md) |
 
-**Live app:** https://veilpay.pages.dev
-**Hackathon:** BNB Chain Privacy Hackathon — AnomaPay track "Onchain Privacy Made Easy" ($10,000)
-**Submission deadline:** 16 Jan 2027 00:59 WAT (15 Jan 2027 23:59 UTC)
-**Design system:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) ·
-**Local proof a judge can rerun:** [proof/PROOF.md](proof/PROOF.md) ·
-**Demo video script:** [VIDEO-PITCH.md](VIDEO-PITCH.md)
+**Hackathon:** BNB Chain Privacy Hackathon (hosted on HackQuest) — AnomaPay track "Onchain Privacy Made Easy" ($10,000)
+**Submission deadline:** 16 Jan 2027 00:59 WAT (15 Jan 2027 23:59 UTC) · target submit 15 Jan 2027 evening WAT, only on Tobex approval
+**Judge quick path:** [Architecture](#architecture) · [Exact SDK calls](#exact-anomapay-sdk-calls-used) · [Real vs simulated vs blocked](#real-vs-simulated-vs-blocked) · [Setup](#setup-build-run) · [Tests](#test-results) · [Heliax integration checklist](HELIAX-INTEGRATION-CHECKLIST.md)
+**Design system:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) · **Demo script:** [VIDEO-PITCH.md](VIDEO-PITCH.md)
+**Video note:** the site-hosted demo shows the current practice flow. A single final YouTube video is deliberately held until Heliax integration is tested, so there are not two conflicting videos.
+
+![VeilPay home — desktop](docs/screenshots/home-desktop.png)
+
+| Mobile home | Receiver payment link + QR | Sender signed practice receipt |
+|---|---|---|
+| ![VeilPay home — mobile](docs/screenshots/home-mobile.png) | ![Receiver payment link and QR](docs/screenshots/receive-link-qr.png) | ![Sender signed practice receipt](docs/screenshots/sender-signed-practice-receipt.png) |
+
+Screenshots are from the rebuilt live design (31 Dec 2026). No private key, backup or password is shown.
 
 > Pay anyone on BNB Chain — without your amount on public display.
 
@@ -157,7 +166,7 @@ state, and you must not send real money to a VeilPay Pay Address. The
 moment credentials arrive, the simulated step wires to the real
 shielded mint → send → burn calls; the screens around it do not change,
 and this README, the proof and the video script get updated in the
-same change.
+same change, following [HELIAX-INTEGRATION-CHECKLIST.md](HELIAX-INTEGRATION-CHECKLIST.md).
 
 ## Setup, build, run
 
@@ -178,9 +187,7 @@ Deploy (maintainer only, after approval): Cloudflare Pages project
 
 ## Test results
 
-> Results below are from the merged rebuild tree, 31 Dec 2026.
-> Do not quote test counts from this section until it is filled in from
-> an actual `npm test` run on the merged tree.
+> Re-run on the current tree, 31 Dec 2026: `npm test` passed and `node proof/verify-local.mjs` returned 28 passed, 0 failed.
 
 | Suite | Command | Result | Date |
 |---|---|---|---|
@@ -205,10 +212,11 @@ Deploy (maintainer only, after approval): Cloudflare Pages project
 - `proof/` — reproducible offline proof script + [PROOF.md](proof/PROOF.md)
 - `tests/` — Node + Python suites
 - `DESIGN-SYSTEM.md` — palette, type, spacing, radius, principles
-- `VIDEO-PITCH.md` — 75–90s demo script/shot list (simulation honestly marked)
+- `VIDEO-PITCH.md` — demo script/shot list (simulation honestly marked; final YouTube held until Heliax tested)
+- `HELIAX-INTEGRATION-CHECKLIST.md` — binding checklist to replace every practice/demo claim after Heliax integration is tested
+- `docs/screenshots/` — judge screenshots linked at the top of this README
 
-Support: tobexcryptoairdrops@gmail.com — support never asks for your
-private key, backup file or password. © 2026 VeilPay.
+Support: [veilpay.pages.dev/support](https://veilpay.pages.dev/support.html) · Contact: [veilpay.pages.dev/contact](https://veilpay.pages.dev/contact.html) — support never asks for your private key, backup file or password. © 2026 VeilPay.
 
 ## Licence
 
