@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VeilPay">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="description" content="VeilPay — private payments on BNB Chain with AnomaPay. Send and receive without your amount on public display. Practice demo: no real money moves yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d2e'/%3E%3Cpath d='M14 14l18 36L50 14h-9L32 33 23 14z' fill='%23f0b90b'/%3E%3C/svg%3E">
+<title>VeilPay — Private payments on BNB Chain</title>
+<!-- Icons: Font Awesome Free 6.7.2 solid, CC BY 4.0 (see icons.svg). No emoji UI. -->
+<style>
+:root{
+  --bg:#f6f5f1;--surface:#ffffff;--surface-2:#efeee8;--ink:#14201a;--muted:#44514a;
+  --line:#d8d6cc;--line-strong:#b9b7aa;--brand:#0b3d2e;--brand-hover:#082e22;--on-brand:#ffffff;
+  --brand-soft:#e7f0ea;--gold:#f0b90b;--gold-text:#7a5600;--green:#0b6b3a;--red:#b42318;
+  --amber-bg:#fff3d1;--amber-line:#e3c878;--amber-text:#5f4700;--focus:#8a6400;
+  --shadow:0 1px 2px rgba(20,32,26,.06),0 8px 24px rgba(20,32,26,.07);
+  --radius:14px;color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0e1512;--surface:#16201b;--surface-2:#1d2a23;--ink:#f1f4f0;--muted:#b8c4ba;
+  --line:#2d3d34;--line-strong:#46594d;--brand:#f0b90b;--brand-hover:#ffd84d;--on-brand:#1a1405;
+  --brand-soft:#1d3328;--gold:#f0b90b;--gold-text:#ffd84d;--green:#7bd88f;--red:#ff9d94;
+  --amber-bg:#2e260e;--amber-line:#7a621f;--amber-text:#ffe1a8;--focus:#ffd84d;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+a{color:var(--brand)}
+html[data-theme="dark"] a{color:var(--gold-text)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+::selection{background:var(--gold);color:#1a1405}
+.vp-icon{width:1.15em;height:1.15em;flex:0 0 auto;display:inline-block;vertical-align:-.2em;color:currentColor}
+.ic{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.ic .vp-icon{width:19px;height:19px;vertical-align:middle}
+.vp-icon--success{color:var(--green)}
+.vp-icon--error{color:var(--red)}
+.vp-icon--warn{color:var(--gold-text)}
+
+/* ---------- Top navbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+body.notif-drawer-open .topbar{z-index:70}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 2px;margin:0;color:var(--ink);text-align:left;min-height:44px}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#0b3d2e;display:grid;place-items:center}
+html[data-theme="dark"] .brand-mark{border:1px solid var(--line-strong)}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.logo span{color:var(--gold-text)}
+.brand-tag{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.primary-nav{display:flex;align-items:center;gap:4px;margin-left:8px}
+.nav-item{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:650;font-size:15px}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item[aria-current="page"]{background:var(--brand-soft);color:var(--ink)}
+html[data-theme="dark"] .nav-item[aria-current="page"]{color:var(--gold-text)}
+.nav-item[aria-expanded="true"]{background:var(--brand-soft);color:var(--ink)}
+body.guide-open .primary-nav .nav-item[aria-current="page"]:not([aria-expanded="true"]){background:transparent;color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.faq-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:650;font-size:15px}
+.faq-btn:hover{background:var(--surface-2);color:var(--ink)}
+.faq-btn[aria-expanded="true"]{background:var(--brand-soft);color:var(--ink)}
+.notif-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:15px}
+.notif-btn:hover{border-color:var(--ink)}
+.notif-badge{position:absolute;top:-7px;right:-5px;background:#c81e1e;color:#fff;border:2px solid var(--bg);border-radius:999px;min-width:23px;height:23px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1}
+.notif-badge[hidden]{display:none}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface);color:var(--ink)}
+.theme-toggle:hover{border-color:var(--ink)}
+.theme-toggle .vp-icon{width:18px;height:18px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+main,section.tutorial,section.faq-panel{scroll-margin-top:84px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:800}
+h2{font-size:21px;letter-spacing:-.015em;margin:0 0 8px;font-weight:750}
+h3{font-size:17px;margin:24px 0 8px;font-weight:720}
+p{margin:0 0 12px}
+.sub{color:var(--muted);font-size:18px;max-width:620px;margin:14px 0 0}
+.hint{color:var(--muted);font-size:13.5px;line-height:1.5;margin:8px 0 0}
+label{display:block;font-size:14px;font-weight:650;margin:18px 0 0}
+input,select,textarea{width:100%;max-width:100%;min-height:48px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);border-radius:10px;padding:11px 13px;margin-top:7px;font:inherit;font-size:16px}
+textarea{line-height:1.45;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+code{word-break:break-all;color:var(--gold-text);font-size:13px}
+.mono{word-break:break-all;background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:10px;padding:13px;font-size:13.5px;margin-top:14px;min-height:48px}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:13px;margin:14px 0 0}
+.btn,button.primary{background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:10px;min-height:48px;padding:12px 20px;font-weight:720;margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.btn:hover,button.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+button.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;min-height:48px;padding:12px 18px;font-weight:680;margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button.secondary:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:15px}
+.banner{margin-top:20px;border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber-text);border-radius:12px;padding:15px 17px;font-size:15px;line-height:1.55}
+.banner .vp-icon{margin-right:7px}
+.status-line{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:15px}
+.status-line .vp-icon{width:19px;height:19px;margin-top:2px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:40px 0 8px}
+.page-head p{color:var(--muted);font-size:17px;max-width:640px;margin:10px 0 0}
+.tut-close{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;min-height:44px;padding:10px 16px;font-weight:680;margin:0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tut-close:hover{border-color:var(--ink)}
+.tut-close-bottom{margin-top:28px}
+
+/* ---------- Home ---------- */
+.hero{padding:56px 0 8px}
+.sdk-line{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;font-weight:600;margin:18px 0 0}
+.sdk-dot{width:8px;height:8px;border-radius:50%;background:var(--gold-text);flex:0 0 8px}
+.sdk-line.is-ok .sdk-dot{background:var(--green)}
+.sdk-line.is-warn{color:var(--amber-text)}
+.sdk-line.is-warn .sdk-dot{background:var(--red)}
+.sdk-line.is-loading .sdk-dot{animation:sdk-pulse 1.2s ease-in-out infinite}
+@keyframes sdk-pulse{50%{opacity:.3}}
+.role-banners{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.role-banner{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);color:var(--ink);margin:0}
+.role-banner:hover{border-color:var(--line-strong)}
+.role-banner .role-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px}
+.role-banner.send .role-icon{background:#0b3d2e;color:var(--gold)}
+.role-banner.receive .role-icon{background:var(--gold);color:#1a1405}
+.role-banner .role-icon .vp-icon{width:21px;height:21px}
+.role-banner .big{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.role-banner .small{color:var(--muted);font-size:15.5px;line-height:1.55;margin-top:8px}
+.role-banner .go{margin-top:20px;font-weight:750;font-size:15px;display:inline-flex;align-items:center;gap:8px;color:var(--brand)}
+html[data-theme="dark"] .role-banner .go{color:var(--gold-text)}
+.home-section{margin-top:56px}
+.home-section>.section-head{max-width:640px}
+.home-section>.section-head p{color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--brand-soft);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:14px}
+html[data-theme="dark"] .step-num{color:var(--gold-text)}
+.step b{display:block;font-size:16.5px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px;margin:0}
+.privacy-rows{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.privacy-row{display:flex;gap:16px;align-items:flex-start;padding:18px 22px}
+.privacy-row+.privacy-row{border-top:1px solid var(--line)}
+.privacy-row .vp-icon{width:20px;height:20px;margin-top:2px;color:var(--brand)}
+html[data-theme="dark"] .privacy-row .vp-icon{color:var(--gold-text)}
+.privacy-row b{display:block}
+.privacy-row p{color:var(--muted);font-size:15px;margin:2px 0 0}
+.vp-install{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.vp-install h2{font-size:18px;margin:0 0 4px}
+.vp-install p{color:var(--muted);font-size:15px;margin:0;max-width:560px}
+.vp-install-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.vp-install-actions button{margin-top:0}
+
+/* ---------- Guide / FAQ panels ---------- */
+.tutorial,.faq-panel{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+.tut-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tut-head h2{font-size:26px;margin:0}
+.tut-head p{color:var(--muted);max-width:640px;margin:8px 0 0}
+.tut-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.tut-tab{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:56px;padding:12px 16px;margin:0;text-align:left;font-weight:720;display:flex;align-items:center;gap:10px}
+.tut-tab small{display:block;color:var(--muted);font-weight:550;font-size:13px}
+.tut-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tut-tab[aria-selected="true"] small{color:inherit;opacity:.85}
+.tut-panel h3{margin-top:30px}
+.tut-panel>p{color:var(--muted);max-width:760px}
+.tut-panel ol{counter-reset:tut-step;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.tut-panel ol li{counter-increment:tut-step;position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 62px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.tut-panel ol li::before{content:counter(tut-step);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--brand-soft);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+html[data-theme="dark"] .tut-panel ol li::before{color:var(--gold-text)}
+.tut-panel ul{margin:12px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:8px;font-size:15.5px;line-height:1.6}
+.tut-panel li strong,.tut-panel p strong{color:var(--ink)}
+.tut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.tut-box{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tut-box strong{color:var(--ink)}
+.tut-box p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+.faq-panel details{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--surface)}
+.faq-panel details[open]{border-color:var(--line-strong)}
+.faq-panel summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 18px;font-size:16.5px;font-weight:720;cursor:pointer}
+.faq-panel summary::-webkit-details-marker{display:none}
+.faq-panel summary .faq-q{flex:1}
+.faq-panel summary .faq-chevron{transition:transform .18s ease;color:var(--muted)}
+.faq-panel details[open] summary .faq-chevron{transform:rotate(180deg)}
+.faq-panel details p{color:var(--muted);margin:0;padding:0 18px 18px;font-size:15.5px;line-height:1.65;max-width:820px}
+
+/* ---------- Sender / receiver ---------- */
+.sender-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.sender-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.sender-amount{font-size:28px;font-weight:800;color:var(--ink);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:24px;align-items:start}
+.mode-options{display:grid;gap:12px;margin:18px 0 4px}
+.mode-option{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:80px;margin:0;padding:16px 18px;background:var(--surface);border:2px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer}
+.mode-option:hover{border-color:var(--line-strong)}
+.mode-option input[type="radio"]{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.mode-check{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--line-strong);border-radius:8px;background:var(--surface);color:transparent}
+.mode-check .vp-icon{width:16px;height:16px}
+.mode-copy{display:grid;gap:3px;min-width:0}
+.mode-copy strong{font-size:17px;font-weight:780;line-height:1.25}
+.mode-copy small{font-size:14.5px;font-weight:550;line-height:1.45;color:var(--muted)}
+.mode-selected{flex:0 0 auto;margin-left:auto;border-radius:999px;background:var(--brand);color:var(--on-brand);padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;visibility:hidden}
+.mode-option:has(input[type="radio"]:checked){background:var(--brand-soft);border-color:var(--brand)}
+html[data-theme="dark"] .mode-option:has(input[type="radio"]:checked){border-color:var(--gold)}
+.mode-option:has(input[type="radio"]:checked) .mode-check{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.mode-option:has(input[type="radio"]:checked) .mode-selected{visibility:visible}
+.mode-option:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.table-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:680;background:var(--surface-2)}
+.yes{color:var(--green);font-weight:650}
+.no{color:var(--red);font-weight:650}
+
+/* ---------- Notifications drawer ---------- */
+.notif-backdrop{position:fixed;inset:0;background:rgba(10,16,13,.55);z-index:59}
+.notif-panel{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);z-index:60;margin:0;background:var(--surface);border-left:1px solid var(--line);padding:84px 22px 28px;overflow-y:auto;overscroll-behavior:contain;box-shadow:-16px 0 40px rgba(10,16,13,.25);animation:notif-slide-in .2s ease-out}
+@keyframes notif-slide-in{from{transform:translateX(100%)}to{transform:none}}
+body.notif-drawer-open{overflow:hidden}
+.notif-back{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;min-height:44px;padding:10px 16px;font-weight:680;margin:0 0 18px;display:inline-flex;align-items:center;gap:8px}
+.notif-panel h2{font-size:24px}
+.notif-panel>p{color:var(--muted);font-size:15px}
+.notif-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.notif-actions button{margin-top:0;min-height:44px}
+.notif-list{display:grid;gap:10px;margin-top:18px}
+.notif-item{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.notif-item.unread{border-color:var(--amber-line);background:var(--amber-bg)}
+.notif-item strong{color:var(--ink)}
+.notif-item p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+.notif-item.unread p{color:var(--amber-text)}
+.notif-title{display:flex;align-items:flex-start;gap:9px}
+.notif-title .vp-icon{width:18px;height:18px;margin-top:2px;color:var(--gold-text)}
+.notif-time{font-size:12.5px;color:var(--muted);margin-top:9px}
+.notif-mark-one{margin-top:12px;min-height:44px}
+.notif-sample-tag{display:inline-block;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-line);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
+.notif-empty{border:1px dashed var(--line-strong);border-radius:12px;padding:16px;color:var(--muted);line-height:1.6}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:72px;border-top:1px solid var(--line);padding:44px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px}
+.footer-brand .logo{font-size:20px}
+.footer-brand p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:300px}
+.footer-status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:680;color:var(--amber-text);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:6px 12px}
+.footer-col h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 0 12px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.footer-col a,.footer-col button{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;background:none;border:0;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;text-align:left}
+.footer-col a:hover,.footer-col button:hover{text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{margin-top:40px;border-top:1px solid var(--line);padding:20px 0 4px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13.5px}
+.footer-bottom .practice{font-weight:700;color:var(--ink)}
+.footer-note{color:var(--muted);font-size:13px;margin:10px 0 0}
+
+/* ---------- Tablet ---------- */
+@media(max-width:980px){
+  .topbar-inner{padding:10px 18px;gap:12px}
+  .brand-tag{display:none}
+  .primary-nav{margin-left:0}
+  .nav-item{padding:9px 10px;font-size:14.5px}
+  .faq-btn{padding:9px 10px;font-size:14.5px}
+  .notif-label{display:none}
+  .notif-btn{padding:9px 13px}
+  .wrap{padding:0 18px 64px}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+}
+/* ---------- Mobile: compact header + bottom nav ---------- */
+@media(max-width:768px){
+  .topbar-inner{padding:8px 16px;gap:10px}
+  .brand-mark{width:34px;height:34px;flex-basis:34px}
+  .logo{font-size:20px}
+  .faq-btn{display:none}
+  .primary-nav{position:fixed;left:0;right:0;bottom:0;z-index:55;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .nav-item{flex-direction:column;gap:3px;min-height:54px;padding:7px 2px;font-size:12px;font-weight:700;border-radius:12px;justify-content:center}
+  .nav-item .ic .vp-icon{width:21px;height:21px}
+  .wrap{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+  .hero{padding:30px 0 4px}
+  h1{font-size:clamp(25px,6.7vw,34px);letter-spacing:-.03em;white-space:nowrap}
+  .sub{font-size:16.5px;margin-top:10px}
+  .role-banners{grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .role-banner{padding:20px;flex-direction:row;align-items:center;gap:16px}
+  .role-banner .role-icon{margin:0;flex:0 0 48px}
+  .role-banner .big{font-size:22px}
+  .role-banner .small{margin-top:4px;font-size:14.5px}
+  .role-banner .go{display:none}
+  .steps{grid-template-columns:1fr}
+  .sender-grid,.sender-summary{grid-template-columns:1fr}
+  .tut-tabs{grid-template-columns:1fr}
+  .tutorial,.faq-panel{padding:20px 16px;margin-top:28px}
+  .card{padding:20px 16px}
+  .page-head{padding-top:28px}
+  .page-head h1{font-size:30px;white-space:normal}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer-brand{grid-column:1/-1}
+  .site-footer{margin-top:52px;padding-top:36px}
+  .notif-panel{width:min(360px,92vw);padding:76px 16px calc(28px + env(safe-area-inset-bottom))}
+  .mode-selected{position:absolute;top:12px;right:12px;padding:4px 9px;font-size:11px}
+  .mode-copy{padding-right:76px}
+  .vp-install-actions{margin-left:0;width:100%}
+  .vp-install-actions button{flex:1}
+}
+@media(max-width:420px){
+  .footer-grid{grid-template-columns:1fr}
+  .privacy-row{padding:16px}
+  .tut-panel ol li{padding-left:56px}
+}
+
+/* SDK status: one quiet line with a dot, whatever class the app sets */
+#sdk-status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;font-weight:600;margin:18px 0 0;max-width:640px}
+#sdk-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-text);flex:0 0 8px}
+#sdk-status.ok::before,#sdk-status.is-ok::before,#sdk-status[data-sdk-state="ready"]::before{background:var(--green)}
+#sdk-status.warn::before,#sdk-status.is-warn::before,#sdk-status[data-sdk-state="failed"]::before{background:var(--red)}
+#sdk-status .vp-icon,#sdk-status .sdk-dot{display:none}
+#sdk-status[data-sdk-state="loading"]::before{animation:sdk-pulse 1.2s ease-in-out infinite}
+/* Panels the app logic inserts (QR, link warning, receipt checker) */
+.vp-qr-panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--surface)}
+.vp-qr-actions button{margin-top:0}
+.vp-link-warning,.vp-no-sync-notice{display:flex;gap:10px;align-items:flex-start}
+.vp-link-warning .vp-icon,.vp-no-sync-notice .vp-icon{width:19px;height:19px;margin-top:2px;flex:0 0 auto}
+.vp-receipt-verify{border-top:1px solid var(--line);padding-top:16px}
+.vp-receipt-verify button{margin-top:0;justify-self:start}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<script src="./theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" type="button" data-go-home aria-label="VeilPay — back to home">
+      <span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M10 10l22 44L54 10H43L32 33 21 10z" fill="#f0b90b"/></svg></span>
+      <span><span class="logo">Veil<span>Pay</span></span><span class="brand-tag">Private payments · BNB Chain</span></span>
+    </button>
+    <nav class="primary-nav" aria-label="Primary">
+      <button class="nav-item" id="nav-home" type="button" aria-current="page"><span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-home"></use></svg></span>Home</button>
+      <button class="nav-item" id="nav-send" type="button"><span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg></span>Send</button>
+      <button class="nav-item" id="nav-receive" type="button"><span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-receive"></use></svg></span>Receive</button>
+      <button class="nav-item" id="tutorial-open" type="button" aria-expanded="false" aria-controls="tutorial" aria-label="How VeilPay works · Tutorial"><span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-book"></use></svg></span>Guide</button>
+    </nav>
+    <div class="top-actions">
+      <button class="faq-btn" id="faq-open" type="button" aria-expanded="false" aria-controls="faq" aria-label="Frequently asked questions"><span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-help"></use></svg></span>FAQ</button>
+      <button class="notif-btn" id="notif-open" type="button" aria-expanded="false" aria-controls="notifications" aria-label="Open notifications"><span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-bell"></use></svg></span><span class="notif-label">Alerts</span><span class="notif-badge" id="notif-badge" hidden>0</span></button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-moon"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="notif-backdrop" id="notif-backdrop" hidden data-close-notifications aria-hidden="true"></div>
+<section class="notif-panel" id="notifications" hidden role="dialog" aria-modal="true" aria-label="Notifications">
+  <button class="notif-back" type="button" data-close-notifications aria-label="Back — close notifications panel"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg> Back</button>
+  <h2>Notifications</h2>
+  <p>Alerts for this browser session. The number on the bell counts unread alerts; tap one to mark it read. Three sample alerts are included so you can try the counter. Practice alerts do not mean real money moved.</p>
+  <div class="notif-actions">
+    <button class="secondary" id="notif-mark-read" type="button">Mark all as read</button>
+    <button class="secondary" id="notif-clear" type="button">Clear all</button>
+  </div>
+  <div class="notif-list" id="notif-list" aria-live="polite"></div>
+</section>
+
+<div class="wrap">
+<main id="home-view" aria-label="VeilPay home">
+  <section class="hero">
+    <h1>Send and receive privately</h1>
+    <p class="sub">A payment request link for BNB Chain. The amount, note, sender and receiver stay off public display.</p>
+    <p class="sdk-line is-loading" id="sdk-status" role="status"><span class="sdk-dot" aria-hidden="true"></span>Loading AnomaPay SDK…</p>
+    <div class="role-banners" aria-label="Choose what you want to do">
+      <button class="role-banner send" id="go-send" type="button">
+        <span class="role-icon" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg></span>
+        <span><span class="big">Send</span><span class="small" style="display:block">Pay someone. Open their payment link, or enter the receiver’s address and amount yourself.</span><span class="go">Start sending <svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-right"></use></svg></span></span>
+      </button>
+      <button class="role-banner receive" id="go-receive" type="button">
+        <span class="role-icon" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-receive"></use></svg></span>
+        <span><span class="big">Receive</span><span class="small" style="display:block">Get paid. Create your receiving address and a payment request link to share.</span><span class="go">Start receiving <svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-right"></use></svg></span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="home-section" aria-label="How VeilPay works in three steps">
+    <div class="section-head"><h2>How it works</h2><p>Three steps, one link. No account needed to try the practice version.</p></div>
+    <div class="steps">
+      <div class="step"><span class="step-num">1</span><b>Receiver creates a link</b><p>A fresh one-time address, or a reusable address for regular payments.</p></div>
+      <div class="step"><span class="step-num">2</span><b>Sender checks and sends</b><p>The link opens the sender page. Amount, coin and note are checked before sending.</p></div>
+      <div class="step"><span class="step-num">3</span><b>Receiver withdraws</b><p>Confirm receipt, then withdraw to an external wallet / custodial wallet.</p></div>
+    </div>
+  </section>
+
+  <section class="home-section" aria-label="Who sees what">
+    <div class="section-head"><h2>Who sees what</h2><p>Privacy with accountability: the public verifies the rules, you control the details.</p></div>
+    <div class="privacy-rows">
+      <div class="privacy-row"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-eye-slash"></use></svg><div><b>Public record</b><p>Sees only a hidden proof code (commitment) — never the amount, note, sender or receiver.</p></div></div>
+      <div class="privacy-row"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-eye"></use></svg><div><b>Sender and receiver</b><p>See the full payment: amount, coin, note and who paid whom.</p></div></div>
+      <div class="privacy-row"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-receipt"></use></svg><div><b>A checker you choose</b><p>Sees details only if you give them a signed practice receipt. Nobody else does.</p></div></div>
+    </div>
+  </section>
+
+  <div class="banner"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-flask"></use></svg><strong>Practice demo.</strong> Your private key and receiving address are real and created in your browser. Sending, receiving and withdrawing are practice steps until Heliax access is connected — no real money moves yet, and VeilPay never invents a transaction number.</div>
+
+  <section class="vp-install" id="install-card" aria-label="Install VeilPay app">
+    <div>
+      <h2><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-phone"></use></svg> Install VeilPay</h2>
+      <p id="install-message">Add VeilPay to your home screen for quick access. It is still the practice demo — no real money moves yet.</p>
+    </div>
+    <div class="vp-install-actions">
+      <button class="primary" id="install-app" type="button">Install VeilPay</button>
+      <button class="secondary" id="install-dismiss" type="button">Not now</button>
+    </div>
+  </section>
+</main>
+
+<section class="tutorial" id="tutorial" hidden aria-label="VeilPay tutorial">
+  <div class="tut-head">
+    <div>
+      <h2>How VeilPay works</h2>
+      <p><strong style="color:var(--ink)">Pick your role first.</strong> You only need to read your own segment — receiving money, or paying someone. Basics &amp; safety is a short shared brief for both.</p>
+    </div>
+    <button class="tut-close" type="button" data-close-tutorial aria-label="Close tutorial"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-x"></use></svg> Close tutorial</button>
+  </div>
+
+  <div class="tut-tabs" role="tablist" aria-label="Choose your tutorial segment">
+    <button class="tut-tab" type="button" role="tab" id="tut-tab-receiver" data-tut-tab="receiver" aria-controls="tut-panel-receiver" aria-selected="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-receive"></use></svg><span>I’m the Receiver<small>I want to receive a payment</small></span></button>
+    <button class="tut-tab" type="button" role="tab" id="tut-tab-sender" data-tut-tab="sender" aria-controls="tut-panel-sender" aria-selected="false" tabindex="-1"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg><span>I’m the Sender<small>I want to pay someone</small></span></button>
+    <button class="tut-tab" type="button" role="tab" id="tut-tab-basics" data-tut-tab="basics" aria-controls="tut-panel-basics" aria-selected="false" tabindex="-1"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-shield"></use></svg><span>Basics &amp; safety<small>Shared brief for both roles</small></span></button>
+  </div>
+
+  <div class="tut-panel" id="tut-panel-receiver" role="tabpanel" aria-labelledby="tut-tab-receiver">
+    <h3>Receiver guide — receiving money privately</h3>
+    <p>You are the receiver when someone owes you money. Create a receiving address, send a payment request link, wait for the payment, then withdraw it.</p>
+    <ol>
+      <li>Tap <strong>Receive</strong>, then choose <strong>One-time</strong> (one payment, then closed forever) or <strong>Reusable (Persistent)</strong> (one address you keep using, with a password-locked backup).</li>
+      <li>Tap <strong>Create private key + receiving address</strong>. The private key stays hidden in your browser; the receiving address is safe to share, like a bank account number.</li>
+      <li>Reusable only: set a backup password and tap <strong>Download password-locked backup</strong> now. Keep file and password apart — anyone with both controls the address, and a lost password cannot be recovered.</li>
+      <li>In section 2, tap <strong>Check address</strong> (green = the safety check passes), enter amount, coin and note, then <strong>Create payment request link</strong> and send it privately to the sender. In One-time, keep this browser page open until you have withdrawn.</li>
+      <li>When the payment arrives, tap <strong>Confirm I received it</strong>. Only then can you create a receiver confirmation receipt to share with the sender or a checker you choose.</li>
+      <li>Withdraw to your external wallet / custodial wallet on BNB Chain. One-time: the <strong>full amount must be withdrawn</strong>, then the address closes forever automatically (retires). Reusable: partial withdrawal is allowed and the reusable receiving address (Persistent) stays active.</li>
+    </ol>
+    <h3>Key points for receiver</h3>
+    <ul>
+      <li><strong>Withdraw to external wallet / custodial wallet (burn):</strong> moves your chosen amount out of the private pool to a wallet outside VeilPay.</li>
+      <li><strong>Close this one-time address forever:</strong> ends a one-time address after you confirm receipt. It never appears in Reusable mode.</li>
+      <li><strong>Bring back from backup:</strong> restores the same reusable address from your backup file and password.</li>
+    </ul>
+  </div>
+
+  <div class="tut-panel" id="tut-panel-sender" role="tabpanel" aria-labelledby="tut-tab-sender" hidden>
+    <h3>Sender guide — sending money privately</h3>
+    <p>You are the sender when someone sends you a payment request link. You do not need a receiving address of your own — the receiver already made one.</p>
+    <ol>
+      <li>Open the payment request link, or tap <strong>Send</strong> and paste the link — or enter the receiver’s address, amount, coin and note yourself.</li>
+      <li>Check the amount, coin and note match what you agreed. If anything looks wrong, stop and ask the receiver.</li>
+      <li>Tap <strong>Check address</strong>. Green means the safety check (checksum) passes. Red means one letter or number is wrong — do not send; ask for a fresh link. Never copy an old address from history without checking.</li>
+      <li>Tap <strong>Send money privately — practice (sender)</strong>. Sender sends privately: coins go into the private pool, then transfer to the receiver, so amount and note never appear in public.</li>
+      <li>Tell the receiver you have paid. Confirming receipt and withdrawing are the receiver’s steps, not yours. You may then create a sender signed practice receipt — the sender’s optional proof after sending, for the receiver or a checker you choose.</li>
+    </ol>
+    <h3>Key points for sender</h3>
+    <ul>
+      <li><strong>Check address</strong> catches even one wrong letter or number before any payment.</li>
+      <li>A practice send in a new browser page does not update the receiver’s page automatically — tell the receiver when you have tested it.</li>
+    </ul>
+  </div>
+
+  <div class="tut-panel" id="tut-panel-basics" role="tabpanel" aria-labelledby="tut-tab-basics" hidden>
+    <h3>Basics &amp; safety — the shared brief</h3>
+    <p>Normal crypto payments are public: anyone can see the amount and follow addresses. VeilPay uses AnomaPay private payments (shielded payments) so the public can verify a correct transfer happened, while the details stay with sender and receiver unless you share a receipt.</p>
+    <h3>What the words mean</h3>
+    <div class="tut-grid">
+      <div class="tut-box"><strong>Sender / Receiver</strong><p>Sender sends money. Receiver receives money.</p></div>
+      <div class="tut-box"><strong>Private key (keyring)</strong><p>Your secret key. It controls your receiving address. Never share it.</p></div>
+      <div class="tut-box"><strong>Receiving address (Pay Address)</strong><p>The long address you share so someone can send you money, like a bank account number.</p></div>
+      <div class="tut-box"><strong>Payment request (invoice)</strong><p>A link that asks the sender to pay a set amount to the receiver.</p></div>
+      <div class="tut-box"><strong>Private / hidden (shielded)</strong><p>Other people cannot see the amount, note, sender or receiver on the public record.</p></div>
+      <div class="tut-box"><strong>Put money in (mint)</strong><p>The sender puts coins into the private pool so they can be sent privately.</p></div>
+      <div class="tut-box"><strong>Withdraw (burn)</strong><p>The receiver removes private money from the pool to an external wallet / custodial wallet.</p></div>
+      <div class="tut-box"><strong>Safety check (checksum)</strong><p>A built-in check that catches even one wrong letter or number in an address.</p></div>
+      <div class="tut-box"><strong>Hidden proof code (commitment)</strong><p>A public code that proves a payment request is real without showing who or how much.</p></div>
+      <div class="tut-box"><strong>One-use spend code (nullifier)</strong><p>A code that stops the same private money being spent twice.</p></div>
+      <div class="tut-box"><strong>Signed practice receipt to share (selective disclosure)</strong><p>A signed practice record you may show one person you choose. It is not official proof, and anyone can check its signature in the app.</p></div>
+      <div class="tut-box"><strong>Reusable address (Persistent)</strong><p>One receiving address you keep using, with a password-locked backup.</p></div>
+      <div class="tut-box"><strong>Close forever (retire)</strong><p>Stop using a one-time address forever after the money is withdrawn.</p></div>
+      <div class="tut-box"><strong>Practice demo (simulation)</strong><p>A test run. No real money moves and there is no real transaction receipt number (hash).</p></div>
+      <div class="tut-box"><strong>Password-locked backup (encrypted backup)</strong><p>A saved file only your password can open. Keep file and password apart.</p></div>
+      <div class="tut-box"><strong>Coin type (token)</strong><p>The kind of digital money, for example USDT, USDC or BNB.</p></div>
+    </div>
+    <h3>Honest status — please read</h3>
+    <p>Private key, receiving address, address checking, payment request, backup / bring back and receipts run for real in your browser. Private sending, received confirmation and withdraw are a labelled <strong>practice demo (simulation)</strong> until Heliax private access details (backend credentials) arrive. VeilPay never fakes a transaction receipt number (transaction hash). Do not use a practice receiving address for real money yet.</p>
+    <h3>Safety warnings</h3>
+    <ul>
+      <li>Share the receiving address freely; never share the private key, backup file or backup password.</li>
+      <li>Always check a receiving address. If the safety check fails, stop and ask for a fresh address.</li>
+      <li>Before withdrawing, double-check your external wallet / custodial wallet address letter by letter — coins sent to a wrong wallet cannot be reversed.</li>
+      <li>One-time: keep the browser page open until the full amount is withdrawn. Reusable: keep backup file and password in separate safe places.</li>
+    </ul>
+    <h3>Who sees what?</h3>
+    <p>The public record sees only that a correct private sending happened, through a hidden proof code. Sender and receiver see amount, who sent and received, and note. A trusted checker sees details only if you give them a signed practice receipt. The full table is on the Receive page.</p>
+  </div>
+
+  <button class="tut-close tut-close-bottom" type="button" data-close-tutorial aria-label="Close tutorial and return to the app"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-x"></use></svg> Close tutorial — back to the app</button>
+</section>
+
+<section class="tutorial" id="sender-view" hidden aria-label="Sender payment screen">
+  <div class="tut-head">
+    <div>
+      <h2>You are the sender</h2>
+      <p>Paste a payment request link, or enter the receiver’s address and amount yourself. Then check the details and send in this practice demo. You will not see receiver tools here.</p>
+    </div>
+    <button class="tut-close" type="button" id="sender-home-top"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg> Back to home</button>
+  </div>
+  <div class="banner"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-flask"></use></svg><strong>Practice demo:</strong> no real money moves and no fake transaction number is created. A practice send here does not update the receiver’s page automatically — tell the receiver when you have tested it.</div>
+  <p id="sender-error" role="alert"></p>
+  <div class="sender-grid">
+    <div class="tut-box">
+      <strong>Option A — I have a payment request link</strong>
+      <label for="sender-link-input">Paste the payment request link from the receiver</label>
+      <input id="sender-link-input" placeholder="Paste the full VeilPay payment link here" autocomplete="off" spellcheck="false">
+      <button class="secondary" id="sender-open-link" type="button">Open payment link</button>
+      <p class="hint">Loads receiver, amount, coin and note from the link. Those details stay locked.</p>
+    </div>
+    <div class="tut-box">
+      <strong>Option B — I will enter the details myself</strong>
+      <label for="sender-manual-to">Receiver’s receiving address</label>
+      <textarea id="sender-manual-to" rows="3" placeholder="Paste the receiver’s receiving address"></textarea>
+      <label for="sender-manual-amount">Amount</label>
+      <input id="sender-manual-amount" type="number" min="0" step="any" placeholder="e.g. 50">
+      <label for="sender-manual-token">Coin type (token)</label>
+      <select id="sender-manual-token"><option>USDT</option><option>USDC</option><option>BNB</option></select>
+      <label for="sender-manual-note">Note (only sender and receiver see it)</label>
+      <input id="sender-manual-note" maxlength="140" placeholder="e.g. March rent">
+      <button class="secondary" id="sender-use-manual" type="button">Use these details</button>
+      <p class="hint">Checks your entry, then shows it below for the safety check and practice send.</p>
+    </div>
+  </div>
+  <h3>Check before you send</h3>
+  <div class="sender-summary">
+    <div class="tut-box"><strong>Amount to send</strong><p class="sender-amount"><span id="sender-amount">—</span> <span id="sender-token"></span></p><p>If this came from a payment link, it is locked. If it is wrong, stop and ask the receiver for a new link.</p></div>
+    <div class="tut-box"><strong>Receiver’s receiving address (short)</strong><p><code id="sender-receiver-short">—</code></p><p>Compare the start and end with the receiver if you are unsure.</p></div>
+    <div class="tut-box"><strong>Note</strong><p id="sender-note">—</p><p>Only sender and receiver should see this note in the real private flow.</p></div>
+  </div>
+  <label for="sender-receiver-full">Receiver’s full receiving address (read-only here)</label>
+  <textarea id="sender-receiver-full" rows="3" readonly></textarea>
+  <button class="secondary" id="sender-validate" type="button">Check address</button>
+  <p class="hint">Runs the safety check (checksum) so one wrong letter or number is caught before any payment.</p>
+  <p id="sender-validate-result"></p>
+  <button class="primary" id="sender-simulate" type="button">Send money privately — practice (sender)</button>
+  <p class="hint">Practice only — no real money moves.</p>
+  <p id="sender-sim-result"></p>
+  <button class="secondary" id="sender-disclose" type="button" disabled>Create sender signed practice receipt</button>
+  <p class="hint">Your proof after the practice send. Share it with the receiver or a checker you choose.</p>
+  <pre id="sender-receipt">Sender signed practice receipt appears here after you send and create it.</pre>
+  <button class="secondary" id="sender-copy-receipt" type="button" disabled>Copy signed practice receipt</button>
+  <button class="secondary" id="sender-share-receipt" type="button" disabled>Share signed practice receipt</button>
+  <p class="hint">The receipt has no private key, backup or password.</p>
+  <p id="sender-receipt-share-result" aria-live="polite"></p>
+  <button class="tut-close tut-close-bottom" type="button" id="sender-home"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg> Back to home</button>
+</section>
+
+<section class="faq-panel" id="faq" hidden aria-label="Frequently asked questions">
+  <div class="tut-head">
+    <div>
+      <h2>Frequently asked questions (FAQ)</h2>
+      <p>Short answers for first-time users. Tap a question to open it.</p>
+    </div>
+    <button class="tut-close" type="button" data-close-faq aria-label="Close FAQ"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-x"></use></svg> Close FAQ</button>
+  </div>
+  <details><summary><span class="faq-q">What is VeilPay?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>VeilPay helps a receiver ask for money with a private payment request link, and helps a sender pay without putting the amount, note, sender and receiver on public display. It is built for BNB Chain with AnomaPay private payments (shielded payments).</p></details>
+  <details><summary><span class="faq-q">Is real money moving in VeilPay right now?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>No. The private key, receiving address, safety check, payment request link, password-locked backup and signed practice receipt work for real in your browser. Sending, receiving and withdrawing are still a practice demo, so no real money moves yet.</p></details>
+  <details><summary><span class="faq-q">Why is sending still a practice demo?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>VeilPay is waiting for private access details (backend credentials) from Heliax to connect the real private sending flow. Until they arrive, those steps are labelled practice and VeilPay never creates a fake transaction number.</p></details>
+  <details><summary><span class="faq-q">Who is the sender and who is the receiver?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>The sender sends money; the receiver receives it. The receiver normally creates the payment request link, and the sender opens it and pays. The sender does not need a receiving address first.</p></details>
+  <details><summary><span class="faq-q">What is the difference between One-time and Reusable address?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>One-time is a fresh address for one payment; after you withdraw everything it closes forever. Reusable (Persistent) is one address you keep using, protected by a password-locked backup. Pick One-time for a single payment when you can keep the page open; pick Reusable if you receive often or may withdraw only part.</p></details>
+  <details><summary><span class="faq-q">What is the difference between my private key and my receiving address?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>Your private key (keyring) is secret and controls the money — never share it, your backup file or your backup password. Your receiving address (Pay Address) is made from it and is safe to share, like a bank account number.</p></details>
+  <details><summary><span class="faq-q">Is the payment request link private?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>Treat it like a private message. The public proof code hides the details, but the link itself contains the receiving address, amount, coin and note in a coded form VeilPay opens. Send it only to the intended sender.</p></details>
+  <details><summary><span class="faq-q">What if the safety check says the receiving address is wrong?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>Stop. Do not send money to it. One wrong letter or number can make the address invalid or unsafe. Ask the receiver for a fresh payment request link, then check again.</p></details>
+  <details><summary><span class="faq-q">What happens if I close or refresh the page in One-time choice?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>The one-time private key lives only in that browser page. Closing or refreshing before you withdraw everything may lose control of that address and any money sent to it. Keep the page open until the full amount is withdrawn.</p></details>
+  <details><summary><span class="faq-q">What if I lose my reusable-address backup or password?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>VeilPay cannot recover a lost backup password. Without the file and password together, you may not be able to bring back that reusable address. Keep them in separate safe places.</p></details>
+  <details><summary><span class="faq-q">Can I withdraw only part of the money?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>Yes, with Reusable address only — for example withdraw 50 of 100 USDT and leave the rest in your private balance. One-time requires withdrawing the full amount, because leaving money behind in a browser-page-only key is risky. Withdraw to an external wallet / custodial wallet on BNB Chain, and check that address carefully: a real withdrawal to a wrong wallet may not be reversible.</p></details>
+  <details><summary><span class="faq-q">Who can see the amount, note and who paid whom?</span><svg class="vp-icon faq-chevron" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-chevron-down"></use></svg></summary><p>The sender and receiver. The public record sees only a hidden proof code that a correct private sending happened. A trusted checker sees details only if you give them a signed practice receipt — optional proof for one person you choose, without making details public. Fees, final coin list and real payment timing are not confirmed yet and will be shown before any real payment.</p></details>
+  <button class="tut-close tut-close-bottom" type="button" data-close-faq aria-label="Close FAQ and return to the app"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-x"></use></svg> Close FAQ — back to the app</button>
+</section>
+
+<main id="receiver-view" hidden aria-label="Receiver page">
+  <div class="page-head">
+    <div>
+      <h1>Receive money privately</h1>
+      <p>Create your receiving address, make a payment request link, confirm when payment arrives, then withdraw to your external wallet / custodial wallet.</p>
+    </div>
+    <button class="tut-close" type="button" data-go-home><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg> Back to home</button>
+  </div>
+  <div class="grid" id="receiver-grid">
+    <section class="card">
+      <h2>1 · Your private receiving address</h2>
+      <p>Choose how this address lives. Switching choices starts a fresh session, so details from two payments never mix.</p>
+      <div class="mode-options" role="radiogroup" aria-label="Choose how this receiving address lives">
+        <label class="mode-option"><input type="radio" name="mode" value="one-time" checked aria-label="One-time private payment"><span class="mode-check" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-check"></use></svg></span><span class="mode-copy"><strong>One-time private payment</strong><small>Fresh address for one payment, then closed forever.</small></span><span class="mode-selected" aria-hidden="true">Selected</span></label>
+        <label class="mode-option"><input type="radio" name="mode" value="persistent" aria-label="Reusable receiving address (Persistent — backup + bring back)"><span class="mode-check" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-check"></use></svg></span><span class="mode-copy"><strong>Reusable receiving address</strong><small>Persistent — backup + bring back. One address you keep using.</small></span><span class="mode-selected" aria-hidden="true">Selected</span></label>
+      </div>
+      <p id="mode-warning" class="banner"></p>
+      <button class="primary" id="create-keyring" type="button">Create private key + receiving address</button>
+      <p class="hint">Creates your hidden private key (keyring) and your shareable receiving address (Pay Address) in one tap.</p>
+      <div id="my-address" class="mono">Not created yet.</div>
+      <p id="address-meta"></p>
+      <p><strong>Status:</strong> <span id="status">No receiving address yet</span></p>
+      <div id="backup-panel" hidden>
+        <label for="backup-password">Backup password (8+ characters — never share it; we cannot recover it)</label>
+        <input id="backup-password" type="password" autocomplete="new-password" placeholder="Choose a strong backup password">
+        <button class="secondary" id="download-backup" type="button" disabled>Download password-locked backup</button>
+        <p class="hint">Saves your reusable private key in a password-locked file you keep safely.</p>
+        <label for="restore-file">Bring back (restore): choose backup file, enter its password above</label>
+        <input id="restore-file" type="file" accept=".json,application/json">
+        <button class="secondary" id="restore-backup" type="button">Bring back from backup</button>
+        <p class="hint">Brings back the same reusable receiving address from your backup file and password.</p>
+        <p id="backup-result"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Payment request</h2>
+      <label for="to">Receiver’s receiving address</label>
+      <textarea id="to" rows="3" placeholder="Paste the receiver’s receiving address"></textarea>
+      <button class="secondary" id="validate" type="button">Check address</button>
+      <p class="hint">Runs the safety check (checksum) so one wrong letter or number is caught before any payment.</p>
+      <p id="validate-result"></p>
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" min="0" step="any" value="50">
+      <label for="token">Coin type (token)</label>
+      <select id="token"><option>USDT</option><option>USDC</option><option>BNB</option></select>
+      <label for="note">Note (only sender and receiver see it)</label>
+      <input id="note" maxlength="140" placeholder="e.g. March rent">
+      <button class="primary" id="make-invoice" type="button">Create payment request link</button>
+      <p class="hint">Packages receiver, amount, coin and note into one private shareable link.</p>
+      <p id="invoice-result"></p>
+      <label for="invoice-link">Payment request link</label>
+      <input id="invoice-link" readonly placeholder="Payment request link appears here">
+      <button class="secondary" id="copy-link" type="button" disabled>Copy payment request link</button>
+      <p class="hint">Copies the link so you can send it privately to the sender.</p>
+    </section>
+
+    <section class="card">
+      <h2>3 · Receive and withdraw (practice)</h2>
+      <p>The sender pays from the Send page or your payment link. Here you practise the payment arriving, confirm receipt, then withdraw. Every step here is labelled practice until Heliax access arrives.</p>
+      <button class="primary" id="simulate" type="button" disabled>Practice: payment has arrived</button>
+      <p class="hint">Pretends the sender’s payment arrived in your private balance. No real money moves.</p>
+      <p id="sim-result"></p>
+      <button class="secondary" id="claim" type="button" disabled>Confirm I received it (receiver, practice)</button>
+      <p class="hint">Receiver confirms the private payment has been received.</p>
+      <p id="shielded-balance"><strong>Private balance (practice): 0</strong></p>
+      <label for="withdraw-amount">Amount to withdraw</label>
+      <input id="withdraw-amount" type="number" min="0" step="any" placeholder="Amount to withdraw" disabled>
+      <p class="hint" id="withdraw-amount-hint">One-time: withdraw the full amount only. Reusable may withdraw part and keep the rest private.</p>
+      <p id="withdraw-amount-result"></p>
+      <label for="withdraw-address">Your external wallet / custodial wallet address on BNB Chain (receiver)</label>
+      <input id="withdraw-address" placeholder="0x… your MetaMask, other self-custody wallet, or custodial wallet deposit address on BNB Chain (BSC)" autocomplete="off" spellcheck="false">
+      <p class="hint">Double-check every letter and number — withdrawing cannot be reversed. For a custodial wallet (for example an exchange deposit address), use only its BNB Chain (BSC) deposit address for the same coin type; the wrong network or coin can lose the money.</p>
+      <p id="withdraw-validate-result"></p>
+      <button class="primary" id="withdraw" type="button" disabled>Withdraw to external wallet / custodial wallet — practice</button>
+      <p class="hint">Receiver withdraws the chosen private amount from the private pool (burn); coins are released to the wallet above. One-time full withdrawal then closes forever automatically (retires); reusable (Persistent) may keep a remaining private balance.</p>
+      <p id="withdraw-result"></p>
+      <button class="secondary" id="retire" type="button" disabled>Close this one-time address forever</button>
+      <p class="hint">Ends a one-time address after you confirm receipt so it can never be reused.</p>
+      <p id="claim-result"></p>
+      <button class="secondary" id="disclose" type="button" disabled>Create receiver confirmation receipt</button>
+      <p class="hint">Only available after you tap Confirm I received it. Share the confirmation only with the sender or a checker you choose.</p>
+      <pre id="receipt">Receiver confirmation receipt appears here only after you confirm you received the payment.</pre>
+      <button class="secondary" id="copy-receipt" type="button" disabled>Copy confirmation receipt</button>
+      <button class="secondary" id="share-receipt" type="button" disabled>Share confirmation receipt</button>
+      <p class="hint">The receipt has no private key, backup or password.</p>
+      <p id="receipt-share-result" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="card" id="who-sees-what" style="margin-top:16px">
+    <h2>Who sees what?</h2>
+    <p class="hint">What the public, sender, receiver and your chosen trusted checker (auditor) can each see.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th scope="col"></th><th scope="col">Public record (blockchain)</th><th scope="col">Sender</th><th scope="col">Receiver</th><th scope="col">Trusted checker you choose (auditor)</th></tr>
+      <tr><td>Amount</td><td class="no">Hidden</td><td class="yes">Sees</td><td class="yes">Sees</td><td>Only with receipt</td></tr>
+      <tr><td>Who paid whom</td><td class="no">Hidden</td><td class="yes">Sees</td><td class="yes">Sees</td><td>Only with receipt</td></tr>
+      <tr><td>Note / purpose</td><td class="no">Hidden</td><td class="yes">Sees</td><td class="yes">Sees</td><td>Only with receipt</td></tr>
+      <tr><td>That a private sending (shielded transfer) happened</td><td class="yes">Sees hidden proof code (commitment)</td><td class="yes">Sees</td><td class="yes">Sees</td><td class="yes">Sees</td></tr>
+    </table>
+    </div>
+    <p style="margin-top:14px">Privacy with accountability: the public verifies the rules, you control the details.</p>
+  </section>
+
+  <button class="tut-close tut-close-bottom" type="button" data-go-home><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg> Back to home</button>
+</main>
+
+<footer class="site-footer" aria-label="VeilPay footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Veil<span>Pay</span></span>
+      <p>Private payments on BNB Chain with AnomaPay. Built for the BNB Chain Privacy Hackathon, AnomaPay track.</p>
+      <span class="footer-status"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-flask"></use></svg> Practice demo — no real money moves yet</span>
+    </div>
+    <nav class="footer-col" aria-label="Product">
+      <h3>Product</h3>
+      <ul>
+        <li><button type="button" data-footer-view="home">Home</button></li>
+        <li><button type="button" data-footer-view="send">Send</button></li>
+        <li><button type="button" data-footer-view="receive">Receive</button></li>
+        <li><button type="button" data-open-guide>Guide</button></li>
+        <li><button type="button" data-open-faq>FAQ</button></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Proof">
+      <h3>Proof</h3>
+      <ul>
+        <li><a href="https://github.com/Tobexrail/veilpay" target="_blank" rel="noopener">GitHub repo</a></li>
+        <li><a href="./veilpay-demo.mp4">Demo video</a></li>
+        <li><a href="https://github.com/Tobexrail/veilpay/blob/main/README.md" target="_blank" rel="noopener">Architecture / README</a></li>
+        <li><a href="https://github.com/Tobexrail/veilpay/blob/main/proof/PROOF.md" target="_blank" rel="noopener">Local proof</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Company">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="./about.html">About Us</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        <li><a href="./support.html">Support</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Legal">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="./privacy.html">Privacy Policy</a></li>
+        <li><a href="./terms.html">Terms of Use</a></li>
+        <li><a href="./disclaimer.html">Disclaimer</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 VeilPay. All rights reserved.</span>
+    <span class="practice">Practice status: transfer steps are simulated pending Heliax access.</span>
+  </div>
+  <p class="footer-note">BNB Chain and AnomaPay are named to explain what VeilPay is built for; VeilPay is not claiming to be BNB Chain, Anoma or Heliax. Never send your private key, backup password, seed phrase or wallet password to anyone.</p>
+</footer>
+</div>
+
+<script>
+// VeilPay UI chrome: Guide and FAQ replace each other (never stack), nav
+// labels stay fixed, footer shortcuts drive the real app controls.
+(function () {
+  var guideBtn = document.getElementById("tutorial-open");
+  var faqBtn = document.getElementById("faq-open");
+  var guide = document.getElementById("tutorial");
+  var faq = document.getElementById("faq");
+  function keepLabel(btn, label, iconName) {
+    if (!btn || btn.textContent.trim() === label) return;
+    btn.innerHTML = '<span class="ic" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-' + iconName + '"></use></svg></span>' + label;
+  }
+  function syncChrome() {
+    keepLabel(guideBtn, "Guide", guide && !guide.hidden ? "x" : "book");
+    keepLabel(faqBtn, "FAQ", faq && !faq.hidden ? "x" : "help");
+    document.body.classList.toggle("guide-open", Boolean(guide && !guide.hidden));
+  }
+  new MutationObserver(syncChrome).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
+  document.addEventListener("click", function (event) {
+    var target = event.target.closest ? event.target.closest("#tutorial-open,#faq-open") : null;
+    if (!target) return;
+    if (target === guideBtn && guide.hidden && !faq.hidden) faqBtn.click();
+    if (target === faqBtn && faq.hidden && !guide.hidden) guideBtn.click();
+  }, true);
+  function openPanel(panel, btn) {
+    if (panel.hidden) btn.click();
+    else panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  document.querySelectorAll("[data-open-guide]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      openPanel(guide, guideBtn);
+      if (b.textContent.trim() === "Signed practice receipts") document.getElementById("tut-tab-basics").click();
+    });
+  });
+  document.querySelectorAll("[data-open-faq]").forEach(function (b) {
+    b.addEventListener("click", function () { openPanel(faq, faqBtn); });
+  });
+  document.querySelectorAll("[data-footer-view]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var view = b.getAttribute("data-footer-view");
+      var control = view === "send" ? "go-send" : view === "receive" ? "go-receive" : "nav-home";
+      document.getElementById(control).click();
+      if (b.textContent.trim() === "Who sees what") {
+        setTimeout(function () { document.getElementById("who-sees-what").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      }
+    });
+  });
+  function openFromHash() {
+    if (location.hash === "#guide") openPanel(guide, guideBtn);
+    if (location.hash === "#faq") openPanel(faq, faqBtn);
+  }
+  window.addEventListener("load", openFromHash);
+  window.addEventListener("hashchange", openFromHash);
+  syncChrome();
+  // Exactly one mode banner carries .is-selected, matching the checked radio.
+  function syncModeClass() {
+    document.querySelectorAll('input[name="mode"]').forEach(function (radio) {
+      var banner = radio.closest(".mode-option");
+      if (banner) banner.classList.toggle("is-selected", radio.checked);
+    });
+  }
+  document.querySelectorAll('input[name="mode"]').forEach(function (radio) {
+    radio.addEventListener("change", syncModeClass);
+  });
+  syncModeClass();
+  // SDK status stays one short quiet line (dot + state), loading and ready.
+  var sdkEl = document.getElementById("sdk-status");
+  function syncSdk() {
+    if (!sdkEl) return;
+    var state = sdkEl.dataset.sdkState || (sdkEl.classList.contains("ok") || sdkEl.classList.contains("is-ok") ? "ready" : sdkEl.classList.contains("warn") || sdkEl.classList.contains("is-warn") ? "failed" : "loading");
+    var text = state === "ready" ? "AnomaPay SDK ready" : state === "failed" ? "AnomaPay SDK unavailable — address creation is off" : "Loading AnomaPay SDK…";
+    if (sdkEl.textContent.trim() !== text) sdkEl.textContent = text;
+  }
+  if (sdkEl) new MutationObserver(syncSdk).observe(sdkEl, { childList: true, attributes: true, attributeFilter: ["class", "data-sdk-state"] });
+  syncSdk();
+})();
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
