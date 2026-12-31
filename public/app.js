@@ -1005,7 +1005,7 @@ var RESET_DEFAULTS = {
   "create-keyring": { text: "Create private key + receiving address" },
   "to": { value: "" },
   "validate-result": { text: "" },
-  "amount": { value: "50" },
+  "amount": { value: "" },
   "token": { value: "USDT" },
   "note": { value: "" },
   "invoice-result": { text: "" },
