@@ -12,7 +12,7 @@ for(const id of STALE_PAYMENT_IDS){const d=RESET_DEFAULTS[id];
  if("text" in d)assert.ok(!String(els[id].textContent).includes("old green check"),id+" old check leaked");}
 assert.equal(els["validate-result"].textContent,""); // section 2 checksum mark gone
 assert.equal(els["withdraw-validate-result"].textContent,""); // section 3 mark gone
-assert.equal(els.amount.value,"50"); assert.equal(els.to.value,"");
+assert.equal(els.amount.value,""); assert.equal(els.to.value,"");
 // persistent full take-out: address kept, marks/invoice still clear
 els=dirty(); els.to.value="KEEP-ME"; clearStalePayment(els,{keepAddress:true});
 assert.equal(els.to.value,"KEEP-ME"); assert.equal(els["validate-result"].textContent,"");
