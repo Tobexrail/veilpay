@@ -8,7 +8,7 @@
 **Hackathon:** BNB Chain Privacy Hackathon (hosted on HackQuest) — AnomaPay track "Onchain Privacy Made Easy" ($10,000)
 **Submission deadline:** 16 Jan 2027 00:59 WAT (15 Jan 2027 23:59 UTC) · target submit 15 Jan 2027 evening WAT, only on Tobex approval
 **Judge quick path:** [Architecture](#architecture) · [Exact SDK calls](#exact-anomapay-sdk-calls-used) · [Real vs simulated vs blocked](#real-vs-simulated-vs-blocked) · [Setup](#setup-build-run) · [Tests](#test-results) · [Heliax integration checklist](HELIAX-INTEGRATION-CHECKLIST.md)
-**Design system:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) · **Demo script:** [VIDEO-PITCH.md](VIDEO-PITCH.md)
+**Design system:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) · **Motion libraries:** [MOTION-LIBRARIES.md](MOTION-LIBRARIES.md) · **Demo script:** [VIDEO-PITCH.md](VIDEO-PITCH.md)
 **Video note:** the site-hosted demo shows the current practice flow. A single final YouTube video is deliberately held until Heliax integration is tested, so there are not two conflicting videos.
 
 ![VeilPay home — desktop](docs/screenshots/home-desktop.png)
@@ -115,6 +115,20 @@ There is no VeilPay server and no account system. The private key
 (keyring) is generated in the browser, never sent anywhere, and only
 ever leaves the device inside the user's own password-encrypted backup.
 
+## Motion system
+
+VeilPay reviewed nine UI animation libraries and deliberately kept the
+runtime small. Actual installed packages are `motion/mini` from
+`motion@15.0.4` (MIT) and `bezier-easing@3.2.0` (MIT). NumberFlow-style
+digit rolling, Magic UI-style copy/progress feedback, Animate UI-style
+toggle/disclosure/loading states, affectUI-style stagger and a restrained
+React Bits-style hero word reveal are native vanilla implementations; their
+React components are not installed or copied. Liquid Glass, drag-and-drop,
+animated backgrounds and React/Tailwind component stacks were rejected for
+this fintech PWA. Full selection, licence notes, easing curves and durations
+are in [MOTION-LIBRARIES.md](MOTION-LIBRARIES.md). Reduced-motion users keep
+the same final states without transforms, rolling or stagger.
+
 ## Exact AnomaPay SDK calls used
 
 All from `@anomaorg/anoma-app-sdk@2.0.1`, imported once in
@@ -135,6 +149,10 @@ mint/transfer/burn builders, balance or resource queries. The Python
 model in `veilpay.py` (commitments, nullifiers, change notes,
 double-spend/overspend rejection) is a local teaching model of the
 shielded pool, not chain code.
+
+## Chat us support
+
+Every VeilPay screen has a fixed **Chat us** button. Mate support answers in seconds from a local VeilPay FAQ knowledge engine covering Send, Receive, one-time/reusable modes, payment links and QR codes, signed practice receipts, backup, withdrawal, no-sync and Heliax practice status. It uses no external AI service or API key and sends nothing from the browser. Unknown questions offer a live-agent email handoff with the question prefilled for review. The bot warns users never to send a private key, seed phrase, backup file or password, and removes likely secrets from the handoff.
 
 ## Real vs simulated vs blocked
 
