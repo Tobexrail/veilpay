@@ -126,3 +126,15 @@ Pastel washes/gradients, glassmorphism/backdrop-blur, glow/neon
 shadows, gradient text, stock-photo hero backgrounds, emoji UI icons,
 all-caps display headlines, sponsor logos copied into the UI
 (BNB Chain / AnomaPay are named in text, respectfully).
+
+## Motion update (31 Dec 2026)
+
+The earlier 150-250ms ease-out note is superseded by `MOTION-LIBRARIES.md`:
+press 90ms, state 160ms, copy morph 220ms, view/panel 320ms, drawer/chat
+360ms and digit roll 520ms. Entrances use
+`cubic-bezier(.22,1,.36,1)`; controlled morphs use
+`cubic-bezier(.65,0,.35,1)`; only small check/badge/toggle pops may use the
+capped spring `cubic-bezier(.34,1.35,.64,1)`. Transform/opacity only except
+FAQ disclosure height. No glass, glow, pastel, particles, animated
+backgrounds or looping decoration. Reduced motion removes transforms,
+rolling and stagger while preserving final states and labels.
