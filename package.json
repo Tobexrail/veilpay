@@ -4,7 +4,7 @@
   "description": "VeilPay \u2014 private payment request links on BNB Chain with AnomaPay (installable PWA, one-time + reusable receiving addresses, practice demo)",
   "scripts": {
     "build": "esbuild src/main.js --bundle --format=esm --platform=browser --loader:.wasm=file --alias:@anomaorg/arm-bindings=./node_modules/@anomaorg/arm-bindings/index.web.js --outdir=public --entry-names=app",
-    "test": "node tests/test_icons.mjs && node tests/test_theme_footer.mjs && node tests/test_mode_options.mjs && node tests/test_pwa_legal.mjs && node tests/test_brand_responsive.mjs && node tests/test_notifications.mjs && node tests/test_pages.mjs && node tests/test_stale_reset.mjs && node tests/test_tutorial.mjs && node tests/test_sender_faq.mjs && node tests/test_receipt_share.mjs && node tests/test_intent.mjs && node tests/test_backup_modes.mjs && node tests/test_reset.mjs && node tests/test_retire_visibility.mjs && node tests/test_withdraw.mjs && python3 -m unittest discover -s tests",
+    "test": "node tests/test_motion.mjs && node tests/test_chatbot.mjs && node tests/test_icons.mjs && node tests/test_theme_footer.mjs && node tests/test_mode_options.mjs && node tests/test_pwa_legal.mjs && node tests/test_brand_responsive.mjs && node tests/test_notifications.mjs && node tests/test_pages.mjs && node tests/test_stale_reset.mjs && node tests/test_tutorial.mjs && node tests/test_sender_faq.mjs && node tests/test_receipt_share.mjs && node tests/test_intent.mjs && node tests/test_backup_modes.mjs && node tests/test_reset.mjs && node tests/test_retire_visibility.mjs && node tests/test_withdraw.mjs && python3 -m unittest discover -s tests",
     "serve": "python3 -m http.server --directory public",
     "proof": "node proof/verify-local.mjs"
   },
@@ -19,7 +19,9 @@
   "license": "MIT",
   "dependencies": {
     "@anomaorg/anoma-app-sdk": "^2.0.1",
-    "esbuild": "^0.28.2"
+    "bezier-easing": "^3.2.0",
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.4"
   },
   "type": "module"
 }
