@@ -13,3 +13,13 @@ for (const s of ['M10 10l22 44L54 10H43L32 33 21 10z','id="go-send"','id="go-rec
   ok(html.includes(s), `preserved ${s}`);
 ok(!/Sample E preview/.test(html), "no preview tag live");
 console.log(`sample-e ${n} checks passed`);
+
+// Home amount starts at 0 (Tobex): no clearing a default before typing.
+ok(html.includes('<span id="hero-amount-num">0</span>'), "hero amount display starts at 0");
+ok(html.includes('var amount = "0"'), "hero amount state starts at 0");
+ok(!html.includes('id="hero-amount-num">250'), "no 250 hero default");
+ok(html.includes('id="hero-amount-error"'), "hero amount validation message present");
+ok(html.includes('Enter an amount above 0'), "hero amount >0 validation copy");
+ok(html.includes('if (!(amt > 0))'), "hero create link blocks zero amount");
+ok(html.includes('<input id="amount" type="number" min="0" step="any" placeholder="0"'), "receive amount blank with 0 placeholder");
+console.log(`sample-e amount-default ${n} checks passed`);
