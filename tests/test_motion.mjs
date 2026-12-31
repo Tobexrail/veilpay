@@ -33,7 +33,7 @@ ok(main.includes("rollNumber($(\"sender-amount\")"), "sender amount digit roll w
 ok(main.includes("flashCopy($(\"copy-link\"))"), "copy feedback wired");
 ok(main.includes("withButtonBusy($(\"make-invoice\")"), "loading button wired");
 ok(index.includes('./motion.css'), "index links motion CSS");
-ok(sw.includes('veilpay-v13') && sw.includes('./motion.css'), "service worker caches motion CSS");
+ok(sw.includes('veilpay-v14') && sw.includes('./motion.css'), "service worker caches motion CSS");
 for (const name of ["affectUI", "NumberFlow", "Magic UI", "Liquid Glass React", "dnd kit", "Bézier Easing", "Motion", "React Bits", "Animate UI"]) {
   ok(doc.includes(name), `library review covers ${name}`);
 }
