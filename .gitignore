@@ -1,0 +1,23 @@
+# Dependencies / build caches
+node_modules/
+__pycache__/
+.wrangler/
+
+# Local design previews & screenshots (not part of the repo)
+preview/
+screenshot-*.png
+screenshots/
+
+# Secrets & user backups — never commit
+.env
+.env.*
+!.env.example
+veilpay-backup.json
+*.backup.json
+*keyring*.json
+*.pem
+*.key
+
+# OS / editor / logs
+*.log
+.DS_Store
