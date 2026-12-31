@@ -62,6 +62,11 @@ ok(index.includes("Practice status:"), "footer practice status");
 ok(!index.includes("tobexcryptoairdrops@gmail.com"), "no support email repeated on home");
 ok(index.includes("min-height:44px"), "44px footer tap targets");
 
+ok(index.includes('.footer-col h3{display:flex;align-items:center;min-height:44px'), "footer headers are banners");
+ok(index.includes('html[data-theme="dark"] .footer-col a,html[data-theme="dark"] .footer-col button{color:#ffd84d}'), "dark footer subsections consistently yellow");
+ok(legalCss.includes('.footer-col h3{display:flex;align-items:center;min-height:44px'), "legal footer headers are banners");
+ok(legalCss.includes('html[data-theme="dark"] .footer-col a{color:#ffd84d}'), "legal dark footer subsections consistently yellow");
+
 // Every legal page: same navbar/footer, toggle, theme script, all page links.
 for (const page of legalPages) {
   const html = read(`public/${page}.html`);
@@ -77,7 +82,7 @@ ok(legalCss.includes('html[data-theme="dark"]{'), "legal dark variables");
 ok(legalCss.includes(".footer-grid"), "legal footer grid");
 
 // PWA cache refresh includes the new script.
-ok(sw.includes("veilpay-v11"), "service worker cache bumped");
+ok(sw.includes("veilpay-v12"), "service worker cache bumped");
 ok(sw.includes('"./theme.js"'), "theme script in app shell cache");
 
 console.log(`theme/footer: ${checks} checks passed`);
