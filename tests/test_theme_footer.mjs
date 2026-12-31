@@ -82,7 +82,15 @@ ok(legalCss.includes('html[data-theme="dark"]{'), "legal dark variables");
 ok(legalCss.includes(".footer-grid"), "legal footer grid");
 
 // PWA cache refresh includes the new script.
-ok(sw.includes("veilpay-v13"), "service worker cache bumped");
+ok(index.includes('#sender-view .tut-head h2'), "sender major heading banner");
+ok(index.includes('#receiver-view .card>h2'), "receiver step heading banners");
+ok(index.includes('#sender-view>h3'), "check-before-send banner");
+ok(index.includes('#sender-view .sender-summary>.tut-box>strong'), "sender summary heading banners");
+ok(index.includes('#sender-view label:not(.mode-option)'), "sender field label banners");
+ok(index.includes('#receiver-view label:not(.mode-option)'), "receiver field label banners");
+ok(index.includes('html[data-theme="dark"] #sender-view label:not(.mode-option)'), "dark sender label banners");
+ok(index.includes('background:#123f30;color:#ffd84d'), "dark heading banners yellow on green");
+ok(sw.includes("veilpay-v14"), "service worker cache bumped");
 ok(sw.includes('"./theme.js"'), "theme script in app shell cache");
 
 console.log(`theme/footer: ${checks} checks passed`);
