@@ -325,6 +325,101 @@ body.notif-drawer-open{overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ---------- Sample E combined design (deployed 31 Dec 2026) ----------
+   D2 payment-link hero (equal sender) + D1 Receive balance card +
+   D3 Activity statement. Exact logo locked. Solid fintech surfaces. */
+.hero{padding:34px 0 4px}
+.hero h1{max-width:640px}
+.hero h1 .gold{color:var(--gold-text)}
+.seg-wrap{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.segmented{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.segmented .seg-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);background:#0b3d2e;border-radius:11px;transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+.segmented.send-on .seg-thumb{transform:translateX(calc(100% + 4px))}
+.segmented button{position:relative;z-index:1;border:0;background:transparent;min-height:52px;border-radius:11px;font-weight:750;font-size:15.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 6px}
+.segmented button[aria-pressed="true"]{color:#fff}
+.segmented button[aria-pressed="true"] .vp-icon{color:var(--gold)}
+.hero-panel{display:none;padding-top:8px}
+.hero-panel.on{display:block;animation:panel-in .5s cubic-bezier(.22,1,.36,1)}
+@keyframes panel-in{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.amount-display{text-align:center;font-size:clamp(52px,11vw,76px);font-weight:850;letter-spacing:-.035em;line-height:1.05;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.amount-display .cur{color:var(--gold-text);font-size:.55em;vertical-align:.35em;margin-right:2px}
+.amount-display.tick{animation:amt-tick .28s cubic-bezier(.34,1.45,.64,1)}
+@keyframes amt-tick{40%{transform:scale(1.045)}}
+.amount-sub{text-align:center;color:var(--muted);font-size:14px;font-weight:600;margin:0}
+.coin-chips{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.coin-chips button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;min-height:44px;padding:8px 20px;font-weight:750}
+.coin-chips button[aria-pressed="true"]{background:#0b3d2e;border-color:#0b3d2e;color:#fff}
+.coin-chips button[aria-pressed="true"]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:340px;margin:16px auto 4px}
+.keypad button{font-size:26px;font-weight:700;padding:12px 0;border-radius:16px;min-height:56px;border:0;background:transparent;color:var(--ink)}
+.keypad button:hover{background:var(--surface-2)}
+.keypad button:active{background:var(--brand-soft);transform:scale(.93)}
+.keypad button .vp-icon{width:22px;height:22px}
+.hero-note{max-width:420px;margin:10px auto 0}
+.hero-cta{display:flex;width:100%;max-width:440px;margin:18px auto 4px}
+.hero-alt{text-align:center;margin-top:12px}
+.hero-alt button{background:none;border:0;color:var(--gold-text);font-weight:720;min-height:44px;padding:8px 12px}
+.steps-rail{display:flex;align-items:flex-start;justify-content:space-between;max-width:440px;margin:20px auto 2px;position:relative}
+.steps-rail::before{content:"";position:absolute;left:12%;right:12%;top:15px;height:3px;border-radius:3px;background:var(--line)}
+.steps-rail .rail-fill{position:absolute;left:12%;top:15px;height:3px;border-radius:3px;background:var(--gold);width:0;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.rail-step{position:relative;text-align:center;flex:1;font-size:12px;font-weight:700;color:var(--muted)}
+.rail-step .dot{width:32px;height:32px;margin:0 auto 6px;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong);display:grid;place-items:center;color:var(--muted)}
+.rail-step .dot .vp-icon{width:14px;height:14px}
+.rail-step.done{color:var(--ink)}
+.rail-step.done .dot{background:#0b3d2e;border-color:#0b3d2e;color:var(--gold)}
+.trust-strip{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--muted);font-size:13.5px;font-weight:650}
+.trust-strip span{display:inline-flex;align-items:center;gap:7px}
+.trust-strip .vp-icon{color:var(--green)}
+/* D1 balance card */
+.balance-card{background:#0b3d2e;color:#eef5f0;border-radius:20px;padding:24px;margin-top:8px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.balance-card::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;border:26px solid rgba(240,185,11,.14)}
+.balance-card .bc-label{font-size:12.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#bcd4c6;display:flex;align-items:center;gap:8px}
+.balance-card .bc-label .vp-icon{color:var(--gold)}
+.bc-amount{font-size:clamp(38px,8vw,52px);font-weight:850;letter-spacing:-.03em;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums}
+.bc-sub{color:#bcd4c6;font-size:14px;margin-top:4px;max-width:420px}
+.eye-btn{position:absolute;top:18px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:grid;place-items:center}
+.eye-btn .vp-icon{width:19px;height:19px}
+.asset-rows{margin-top:18px;border-top:1px solid rgba(255,255,255,.16);position:relative;z-index:1}
+.asset-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.asset-row:last-child{border-bottom:0}
+.asset-row .a-ic{width:38px;height:38px;border-radius:11px;background:rgba(240,185,11,.16);color:var(--gold);display:grid;place-items:center;flex:0 0 38px}
+.asset-row b{font-size:15.5px}
+.asset-row small{display:block;color:#bcd4c6;font-size:12.5px}
+.asset-row .a-amt{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+/* D3 statement */
+.statement{margin-top:26px}
+.statement-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.statement-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.statement-head h2{margin:0}
+.statement-head .vp-icon{color:var(--gold-text)}
+.mini-seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin-left:auto}
+.mini-seg button{border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:720;color:var(--muted);font-size:14px}
+.mini-seg button[aria-pressed="true"]{background:#0b3d2e;color:#fff}
+.stmt-row{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.stmt-row:last-child{border-bottom:0}
+.stmt-row .s-ic{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--ink);display:grid;place-items:center;flex:0 0 42px}
+html[data-theme="dark"] .stmt-row .s-ic{color:var(--gold-text)}
+.stmt-row b{font-size:15.5px;display:block}
+.stmt-row small{color:var(--muted);font-size:13px}
+.stmt-row .s-amt{margin-left:auto;text-align:right;font-weight:820;font-variant-numeric:tabular-nums;white-space:nowrap}
+.practice-tag{display:inline-block;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-line);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;letter-spacing:.04em;margin-left:8px;vertical-align:2px}
+.stmt-empty{padding:30px 20px;text-align:center;color:var(--muted)}
+.stmt-empty .vp-icon{width:30px;height:30px;color:var(--gold-text);margin-bottom:8px}
+.view-all{display:flex;width:100%;justify-content:center;margin-top:14px}
+@media(max-width:640px){
+  .hero{padding-top:22px}
+  .seg-wrap{padding:14px;border-radius:18px}
+  .segmented button{font-size:13.5px;min-height:50px;white-space:nowrap;gap:6px}
+  .keypad button{min-height:52px;font-size:24px}
+  .balance-card{padding:20px}
+  .stmt-row{padding:14px 16px}
+  .mini-seg{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-panel.on,.amount-display.tick{animation:none}
+  .segmented .seg-thumb,.steps-rail .rail-fill{transition:none}
+}
 </style>
 <link rel="stylesheet" href="./motion.css">
 <script src="./theme.js"></script>
@@ -365,19 +460,55 @@ body.notif-drawer-open{overflow:hidden}
 <div class="wrap">
 <main id="home-view" aria-label="VeilPay home">
   <section class="hero">
-    <h1>Send and receive privately</h1>
+    <h1>Send and receive <span class="gold">privately</span></h1>
     <p class="sub">A payment request link for BNB Chain. The amount, note, sender and receiver stay off public display.</p>
     <p class="sdk-line is-loading" id="sdk-status" role="status"><span class="sdk-dot" aria-hidden="true"></span>Loading AnomaPay SDK…</p>
-    <div class="role-banners" aria-label="Choose what you want to do">
-      <button class="role-banner send" id="go-send" type="button">
-        <span class="role-icon" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg></span>
-        <span><span class="big">Send</span><span class="small" style="display:block">Pay someone. Open their payment link, or enter the receiver’s address and amount yourself.</span><span class="go">Start sending <svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-right"></use></svg></span></span>
-      </button>
-      <button class="role-banner receive" id="go-receive" type="button">
-        <span class="role-icon" aria-hidden="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-receive"></use></svg></span>
-        <span><span class="big">Receive</span><span class="small" style="display:block">Get paid. Create your receiving address and a payment request link to share.</span><span class="go">Start receiving <svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-right"></use></svg></span></span>
-      </button>
+    <div class="seg-wrap" aria-label="Receive or send">
+      <div class="segmented" id="hero-seg" role="group" aria-label="Receive or send">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button id="seg-receive" type="button" aria-pressed="true"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-receive"></use></svg>Receive · Create link</button>
+        <button id="seg-send" type="button" aria-pressed="false"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg>Send · Pay a link</button>
+      </div>
+      <div class="hero-panel on" id="panel-receive">
+        <div class="amount-display" id="hero-amount-display" aria-live="polite"><span class="cur">$</span><span id="hero-amount-num">250</span></div>
+        <p class="amount-sub">Amount to request · <span id="hero-coin-label">USDT</span> on BNB Chain</p>
+        <div class="coin-chips" role="group" aria-label="Coin type">
+          <button type="button" data-hero-coin="USDT" aria-pressed="true">USDT</button>
+          <button type="button" data-hero-coin="USDC" aria-pressed="false">USDC</button>
+          <button type="button" data-hero-coin="BNB" aria-pressed="false">BNB</button>
+        </div>
+        <div class="keypad" id="hero-keypad" aria-label="Amount keypad">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key=".">.</button><button type="button" data-key="0">0</button>
+          <button type="button" data-key="back" aria-label="Delete last digit"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg></button>
+        </div>
+        <div class="hero-note"><label for="hero-note">Note (optional, only sender and receiver see it)</label><input id="hero-note" maxlength="140" placeholder="e.g. Design work, invoice 12" autocomplete="off"></div>
+        <button class="primary hero-cta" id="hero-create-link" type="button"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-link"></use></svg>Create payment link — start receiving</button>
+        <p class="hint" style="text-align:center">Anyone with the full link can see the amount and note. Treat it like cash.</p>
+        <div class="steps-rail" aria-hidden="true"><span class="rail-fill" id="hero-rail-fill"></span>
+          <span class="rail-step done"><span class="dot"><svg class="vp-icon"><use href="./icons.svg#vp-link"></use></svg></span>Link</span>
+          <span class="rail-step"><span class="dot"><svg class="vp-icon"><use href="./icons.svg#vp-check"></use></svg></span>Check</span>
+          <span class="rail-step"><span class="dot"><svg class="vp-icon"><use href="./icons.svg#vp-shield"></use></svg></span>Shield</span>
+          <span class="rail-step"><span class="dot"><svg class="vp-icon"><use href="./icons.svg#vp-receipt"></use></svg></span>Receipt</span>
+        </div>
+      </div>
+      <div class="hero-panel" id="panel-send">
+        <label for="hero-pay-link">Paste a VeilPay payment link</label>
+        <input id="hero-pay-link" placeholder="veilpay.pages.dev/#pay=…" autocomplete="off" spellcheck="false">
+        <button class="primary hero-cta" id="hero-open-link" type="button"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg>Open link and pay — start sending</button>
+        <p class="hint" style="text-align:center">You check the amount, coin, note and address safety before anything is sent. Sender and receiver do not sync yet in the practice demo.</p>
+        <div class="hero-alt"><button id="hero-manual-send" type="button">No link? Enter receiver address and amount yourself <svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-arrow-right"></use></svg></button></div>
+      </div>
+      <div class="trust-strip" aria-label="Trust points">
+        <span><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-shield"></use></svg>Amount off public display</span>
+        <span><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-lock"></use></svg>Private key never leaves your browser</span>
+        <span><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-receipt"></use></svg>Signed practice receipt</span>
+      </div>
     </div>
+    <button id="go-send" type="button" hidden aria-hidden="true" tabindex="-1">Send</button>
+    <button id="go-receive" type="button" hidden aria-hidden="true" tabindex="-1">Receive</button>
   </section>
 
   <section class="home-section" aria-label="How VeilPay works in three steps">
@@ -399,6 +530,28 @@ body.notif-drawer-open{overflow:hidden}
   </section>
 
   <div class="banner"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-flask"></use></svg><strong>Practice demo.</strong> Your private key and receiving address are real and created in your browser. Sending, receiving and withdrawing are practice steps until Heliax access is connected — no real money moves yet, and VeilPay never invents a transaction number.</div>
+
+
+  <section class="home-section statement" aria-label="Activity statement">
+    <div class="statement-card">
+      <div class="statement-head">
+        <svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-file-lines"></use></svg>
+        <h2>Activity statement</h2>
+        <div class="mini-seg" role="group" aria-label="Practice examples or real activity">
+          <button id="act-practice-btn" type="button" aria-pressed="true">Practice examples</button>
+          <button id="act-real-btn" type="button" aria-pressed="false">Real activity</button>
+        </div>
+      </div>
+      <div id="act-practice">
+        <div class="stmt-row"><span class="s-ic"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-receive"></use></svg></span><div><b>Payment received<span class="practice-tag">PRACTICE</span></b><small>One-time address · details masked</small></div><span class="s-amt">+ $ •••</span></div>
+        <div class="stmt-row"><span class="s-ic"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-send"></use></svg></span><div><b>Payment sent<span class="practice-tag">PRACTICE</span></b><small>Signed practice receipt issued</small></div><span class="s-amt">− $ •••</span></div>
+        <div class="stmt-row"><span class="s-ic"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-bank"></use></svg></span><div><b>Withdrawn to external wallet<span class="practice-tag">PRACTICE</span></b><small>BNB Chain (BSC) · address masked</small></div><span class="s-amt">− $ •••</span></div>
+      </div>
+      <div id="act-real" hidden>
+        <div class="stmt-empty"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-receipt"></use></svg><p><strong>No real activity yet.</strong></p><p>Nothing here is faked. Real sends, receives and withdrawals will appear on this statement only after Heliax access is connected and tested with real payment proof.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section class="vp-install" id="install-card" aria-label="Install VeilPay app">
     <div>
@@ -588,7 +741,18 @@ body.notif-drawer-open{overflow:hidden}
     </div>
     <button class="tut-close" type="button" data-go-home><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-arrow-left"></use></svg> Back to home</button>
   </div>
-  <div class="grid" id="receiver-grid">
+  <div class="balance-card" aria-label="Private balance">
+      <button class="eye-btn" id="eye-btn" type="button" aria-label="Show private balance" aria-pressed="false"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-eye"></use></svg></button>
+      <p class="bc-label"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-shield"></use></svg>Private balance · practice</p>
+      <div class="bc-amount" id="bc-amount">$ ••••</div>
+      <p class="bc-sub">Masked by default. Real balances appear here only after Heliax access is connected and tested — nothing is invented.</p>
+      <div class="asset-rows" aria-label="Shielded assets (practice)">
+        <div class="asset-row"><span class="a-ic"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-coins"></use></svg></span><div><b>USDT</b><small>Shielded · practice</small></div><span class="a-amt" data-asset-amt>$ •••</span></div>
+        <div class="asset-row"><span class="a-ic"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-coins"></use></svg></span><div><b>USDC</b><small>Shielded · practice</small></div><span class="a-amt" data-asset-amt>$ •••</span></div>
+        <div class="asset-row"><span class="a-ic"><svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-coins"></use></svg></span><div><b>BNB</b><small>Shielded · practice</small></div><span class="a-amt" data-asset-amt>•••</span></div>
+      </div>
+    </div>
+    <div class="grid" id="receiver-grid">
     <section class="card">
       <h2>1 · Your private receiving address</h2>
       <p>Choose how this address lives. Switching choices starts a fresh session, so details from two payments never mix.</p>
@@ -814,6 +978,120 @@ body.notif-drawer-open{overflow:hidden}
   }
   if (sdkEl) new MutationObserver(syncSdk).observe(sdkEl, { childList: true, attributes: true, attributeFilter: ["class", "data-sdk-state"] });
   syncSdk();
+})();
+</script>
+<script>
+// Sample E hero/activity/balance interactions. All real flows stay in
+// app.js: this layer only prefills fields and drives the real controls.
+(function () {
+  var seg = document.getElementById("hero-seg");
+  if (!seg) return;
+  var segR = document.getElementById("seg-receive"), segS = document.getElementById("seg-send");
+  var panR = document.getElementById("panel-receive"), panS = document.getElementById("panel-send");
+  function setSeg(send) {
+    seg.classList.toggle("send-on", send);
+    segR.setAttribute("aria-pressed", String(!send));
+    segS.setAttribute("aria-pressed", String(send));
+    panR.classList.toggle("on", !send);
+    panS.classList.toggle("on", send);
+  }
+  segR.addEventListener("click", function () { setSeg(false); });
+  segS.addEventListener("click", function () { setSeg(true); });
+
+  var amount = "250", touched = false, coin = "USDT";
+  var numEl = document.getElementById("hero-amount-num");
+  var dispEl = document.getElementById("hero-amount-display");
+  function renderAmount() {
+    numEl.textContent = amount === "" ? "0" : amount;
+    dispEl.classList.remove("tick"); void dispEl.offsetWidth; dispEl.classList.add("tick");
+  }
+  document.getElementById("hero-keypad").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-key]"); if (!b) return;
+    var k = b.getAttribute("data-key");
+    if (!touched && k !== "back") { amount = ""; touched = true; }
+    if (k === "back") amount = amount.slice(0, -1);
+    else if (k === ".") { if (!amount.includes(".")) amount = (amount || "0") + "."; }
+    else if (amount.replace(".", "").length < 9) amount = (amount === "0" ? "" : amount) + k;
+    renderAmount();
+  });
+  document.querySelectorAll("[data-hero-coin]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      coin = b.getAttribute("data-hero-coin");
+      document.querySelectorAll("[data-hero-coin]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.getElementById("hero-coin-label").textContent = coin;
+    });
+  });
+  var rail = document.getElementById("hero-rail-fill");
+  if (rail) setTimeout(function () { rail.style.width = "25%"; }, 350);
+
+  var pendingHero = null;
+  function applyPending() {
+    if (!pendingHero) return;
+    var a = document.getElementById("amount"), t = document.getElementById("token"), n = document.getElementById("note");
+    if (a && pendingHero.amt > 0) a.value = pendingHero.amt;
+    if (t) t.value = pendingHero.coin;
+    if (n && pendingHero.note) n.value = pendingHero.note;
+  }
+  // Creating a fresh keyring resets the form; re-apply hero values after.
+  var addrEl = document.getElementById("my-address");
+  if (addrEl) new MutationObserver(applyPending).observe(addrEl, { childList: true, characterData: true, subtree: true });
+  document.getElementById("hero-create-link").addEventListener("click", function () {
+    var amt = parseFloat(amount) || 0;
+    var note = document.getElementById("hero-note").value;
+    pendingHero = { amt: amt, coin: coin, note: note };
+    document.getElementById("go-receive").click();
+    setTimeout(function () {
+      applyPending();
+      var addr = document.getElementById("my-address");
+      var hasAddr = addr && !/Not created/.test(addr.textContent);
+      var target = document.getElementById(hasAddr ? "make-invoice" : "create-keyring");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  });
+  document.getElementById("hero-open-link").addEventListener("click", function () {
+    var link = document.getElementById("hero-pay-link").value.trim();
+    document.getElementById("go-send").click();
+    setTimeout(function () {
+      if (!link) return;
+      var input = document.getElementById("sender-link-input");
+      input.value = link;
+      document.getElementById("sender-open-link").click();
+    }, 60);
+  });
+  document.getElementById("hero-manual-send").addEventListener("click", function () {
+    document.getElementById("go-send").click();
+    setTimeout(function () {
+      var m = document.getElementById("sender-manual-to");
+      if (m) m.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  });
+
+  var actP = document.getElementById("act-practice-btn"), actR = document.getElementById("act-real-btn");
+  function setAct(real) {
+    actP.setAttribute("aria-pressed", String(!real));
+    actR.setAttribute("aria-pressed", String(real));
+    document.getElementById("act-practice").hidden = real;
+    document.getElementById("act-real").hidden = !real;
+  }
+  if (actP && actR) {
+    actP.addEventListener("click", function () { setAct(false); });
+    actR.addEventListener("click", function () { setAct(true); });
+  }
+
+  var eye = document.getElementById("eye-btn");
+  if (eye) eye.addEventListener("click", function () {
+    var shown = eye.getAttribute("aria-pressed") === "true";
+    var balEl = document.getElementById("shielded-balance");
+    var m = balEl ? balEl.textContent.match(/([\d,.]+)\s*$/) : null;
+    var bal = m ? m[1] : "0";
+    document.getElementById("bc-amount").textContent = shown ? "$ ••••" : "$ " + bal + " (practice)";
+    document.querySelectorAll("[data-asset-amt]").forEach(function (el, i) {
+      el.textContent = shown ? (i === 2 ? "•••" : "$ •••") : (i === 2 ? "0 (practice)" : "$ 0 (practice)");
+    });
+    eye.setAttribute("aria-pressed", String(!shown));
+    eye.setAttribute("aria-label", shown ? "Show private balance" : "Hide private balance");
+    eye.innerHTML = '<svg class="vp-icon" aria-hidden="true"><use href="./icons.svg#vp-eye' + (shown ? "" : "-slash") + '"></use></svg>';
+  });
 })();
 </script>
 <script type="module" src="./app.js"></script>
