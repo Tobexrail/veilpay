@@ -1,0 +1,88 @@
+/* VeilPay legal/info pages: same flat fintech system as the app.
+   Icons: Font Awesome Free 6.7.2 solid via icons.svg (CC BY 4.0). */
+:root{
+  --bg:#f6f5f1;--surface:#ffffff;--surface-2:#efeee8;--ink:#14201a;--muted:#44514a;
+  --line:#d8d6cc;--line-strong:#b9b7aa;--brand:#0b3d2e;--brand-hover:#082e22;--on-brand:#ffffff;
+  --brand-soft:#e7f0ea;--gold:#f0b90b;--gold-text:#7a5600;--green:#0b6b3a;
+  --amber-bg:#fff3d1;--amber-line:#e3c878;--amber-text:#5f4700;--focus:#8a6400;
+  --shadow:0 1px 2px rgba(20,32,26,.06),0 8px 24px rgba(20,32,26,.07);color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0e1512;--surface:#16201b;--surface-2:#1d2a23;--ink:#f1f4f0;--muted:#b8c4ba;
+  --line:#2d3d34;--line-strong:#46594d;--brand:#f0b90b;--brand-hover:#ffd84d;--on-brand:#1a1405;
+  --brand-soft:#1d3328;--gold-text:#ffd84d;--green:#7bd88f;
+  --amber-bg:#2e260e;--amber-line:#7a621f;--amber-text:#ffe1a8;--focus:#ffd84d;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+::selection{background:var(--gold);color:#1a1405}
+.vp-icon{width:1.15em;height:1.15em;flex:0 0 auto;display:inline-block;vertical-align:-.2em;color:currentColor}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#0b3d2e;display:grid;place-items:center}
+html[data-theme="dark"] .brand-mark{border:1px solid var(--line-strong)}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.logo span{color:var(--gold-text)}
+.brand-tag{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.top-nav{display:flex;align-items:center;gap:4px;margin-left:8px}
+.top-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border-radius:10px;color:var(--muted);font-weight:650;font-size:15px;text-decoration:none}
+.top-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.top-nav a[aria-current="page"]{background:var(--brand-soft);color:var(--ink)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+.theme-toggle:hover{border-color:var(--ink)}
+.theme-toggle .vp-icon{width:18px;height:18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 72px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.1;letter-spacing:-.025em;margin:48px 0 12px;font-weight:800}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.015em}
+p,li{color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.warn{background:var(--amber-bg);border-color:var(--amber-line)}
+.warn h2,.warn p,.warn li{color:var(--amber-text)}
+.good{background:var(--brand-soft)}
+a{color:var(--brand);font-weight:650}
+html[data-theme="dark"] a{color:var(--gold-text)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:10px;padding:12px 20px;font-weight:720;text-decoration:none;margin-top:8px}
+.btn:hover{background:var(--brand-hover)}
+.btn.secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.small{font-size:14px;color:var(--muted)}
+code{background:var(--surface-2);border-radius:6px;padding:2px 6px;color:var(--gold-text)}
+.site-footer{max-width:1120px;margin:72px auto 0;border-top:1px solid var(--line);padding:44px 24px calc(28px + env(safe-area-inset-bottom))}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px}
+.footer-brand .logo{font-size:20px}
+.footer-brand p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:300px}
+.footer-status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:680;color:var(--amber-text);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:6px 12px}
+.footer-col h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 0 12px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.footer-col a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.footer-col a:hover{text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{margin-top:40px;border-top:1px solid var(--line);padding:20px 0 4px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13.5px}
+.footer-bottom .practice{font-weight:700;color:var(--ink)}
+.footer-note{color:var(--muted);font-size:13px;margin:10px 0 0}
+@media(max-width:980px){
+  .topbar-inner{padding:10px 18px;gap:12px}
+  .brand-tag{display:none}
+  .top-nav{margin-left:0}
+  .top-nav a{padding:9px 10px;font-size:14.5px}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+}
+@media(max-width:768px){
+  .topbar-inner{padding:8px 16px;flex-wrap:wrap;gap:6px 10px}
+  .brand-mark{width:34px;height:34px;flex-basis:34px}
+  .logo{font-size:20px}
+  .top-nav{order:3;width:100%;overflow-x:auto;padding-bottom:2px}
+  .wrap{padding:0 16px 56px}
+  h1{margin-top:34px}
+  .card{padding:20px 16px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer-brand{grid-column:1/-1}
+  .site-footer{margin-top:52px;padding:36px 16px calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){.footer-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
