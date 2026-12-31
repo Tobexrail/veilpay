@@ -423,6 +423,70 @@ html[data-theme="dark"] .stmt-row .s-ic{color:var(--gold-text)}
   .hero-panel.on,.amount-display.tick{animation:none}
   .segmented .seg-thumb,.steps-rail .rail-fill{transition:none}
 }
+
+/* ---------- Sender / Receiver heading banners (Tobex, 31 Dec 2026) ----------
+   Major steps use the footer banner language. Field labels use a quieter
+   version of the same banner so instructions never read as ordinary text,
+   without turning every small label into a heavy block. */
+#sender-view .tut-head h2,
+#receiver-view .card>h2,
+#receiver-view #who-sees-what>h2,
+#sender-view>h3{
+  display:flex;align-items:center;min-height:52px;margin:0 0 16px;
+  padding:12px 16px;border:1px solid #0b3d2e;border-left:6px solid var(--gold);
+  border-radius:12px;background:#0b3d2e;color:#ffffff;
+  font-size:20px;font-weight:820;letter-spacing:-.015em;line-height:1.25;
+}
+#sender-view>h3{margin-top:30px;font-size:19px}
+#receiver-view .page-head h1{
+  display:flex;align-items:center;min-height:60px;padding:14px 18px;
+  border:1px solid #0b3d2e;border-left:6px solid var(--gold);border-radius:14px;
+  background:#0b3d2e;color:#ffffff;
+}
+#sender-view .sender-grid>.tut-box>strong,
+#sender-view .sender-summary>.tut-box>strong{
+  display:flex;align-items:center;min-height:48px;margin:-16px -16px 14px;
+  padding:11px 16px;border-bottom:1px solid #0b3d2e;border-left:6px solid var(--gold);
+  border-radius:11px 11px 0 0;background:#0b3d2e;color:#ffffff;
+  font-size:16px;font-weight:800;line-height:1.35;
+}
+#sender-view label:not(.mode-option),
+#receiver-view label:not(.mode-option){
+  display:flex;align-items:center;min-height:46px;margin:20px 0 0;
+  padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--gold);
+  border-radius:10px;background:var(--brand-soft);color:var(--ink);
+  font-size:14.5px;font-weight:760;line-height:1.4;
+}
+#sender-view label:not(.mode-option)+input,
+#sender-view label:not(.mode-option)+select,
+#sender-view label:not(.mode-option)+textarea,
+#receiver-view label:not(.mode-option)+input,
+#receiver-view label:not(.mode-option)+select,
+#receiver-view label:not(.mode-option)+textarea{margin-top:8px}
+html[data-theme="dark"] #sender-view .tut-head h2,
+html[data-theme="dark"] #receiver-view .card>h2,
+html[data-theme="dark"] #receiver-view #who-sees-what>h2,
+html[data-theme="dark"] #sender-view>h3,
+html[data-theme="dark"] #receiver-view .page-head h1,
+html[data-theme="dark"] #sender-view .sender-grid>.tut-box>strong,
+html[data-theme="dark"] #sender-view .sender-summary>.tut-box>strong{
+  border-color:var(--line-strong);border-left-color:var(--gold);
+  background:#123f30;color:#ffd84d;
+}
+html[data-theme="dark"] #sender-view label:not(.mode-option),
+html[data-theme="dark"] #receiver-view label:not(.mode-option){
+  border-color:var(--line-strong);border-left-color:var(--gold);
+  background:#123f30;color:#ffd84d;
+}
+@media(max-width:640px){
+  #sender-view .tut-head h2,
+  #receiver-view .card>h2,
+  #receiver-view #who-sees-what>h2,
+  #sender-view>h3{min-height:50px;padding:11px 14px;font-size:18px}
+  #receiver-view .page-head h1{min-height:56px;padding:12px 15px;font-size:28px}
+  #sender-view label:not(.mode-option),
+  #receiver-view label:not(.mode-option){min-height:46px;padding:10px 12px;font-size:14px}
+}
 </style>
 <link rel="stylesheet" href="./motion.css">
 <script src="./theme.js"></script>
