@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f5f1"><meta name="description" content="VeilPay About Us — private payments on BNB Chain, made easy. Practice demo: no real money moves yet."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><script src="./theme.js"></script><link rel="stylesheet" href="./legal.css"><title>About Us — VeilPay</title></head><body><header class="topbar"><div class="topbar-inner">
+<a class="brand" href="./" aria-label="VeilPay — open app"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M10 10l22 44L54 10H43L32 33 21 10z" fill="#f0b90b"/></svg></span><span><span class="logo">Veil<span>Pay</span></span><span class="brand-tag">Private payments · BNB Chain</span></span></a>
+<nav class="top-nav" aria-label="VeilPay pages"><a href="./">Open app</a><a href="./about.html" aria-current="page">About</a><a href="./support.html">Support</a><a href="./contact.html">Contact</a></nav>
+<div class="top-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-moon"></use></svg></button></div>
+</div></header>
+<div class="wrap">
+<h1>About Us</h1><p class="lead">Private payments on BNB Chain, made easy for sender and receiver.</p>
+<section class="card"><h2>What is VeilPay?</h2><p>VeilPay makes private payments on BNB Chain easy: a receiver creates a receiving address and payment request link, a sender checks and pays privately, and only the people chosen by the user see the details. The public can verify proof without seeing amount, sender, receiver or note.</p></section>
+<section class="card"><h2>Why we built it</h2><p><strong>The problem:</strong> normal crypto payments put amounts and addresses on public display. Anyone can follow who paid whom, how much was paid, and build a history around a reused address — even for ordinary payments like rent, salary, family support or business income.</p><p><strong>Our solution:</strong> VeilPay turns a private payment into a simple payment request link. The receiver creates a receiving address — one-time for a single payment, or reusable for regular payments — and shares the link privately with the sender. The sender checks the address and pays privately, so the amount, note, sender and receiver stay off public display while the public record can still verify that a correct payment happened. The receiver then withdraws to an external wallet / custodial wallet, and either side can share a signed practice receipt only with a trusted person they choose.</p><p>VeilPay is built for the BNB Chain Privacy Hackathon AnomaPay track, “Onchain Privacy Made Easy”, with a beginner-first design: clear Send and Receive choices, separate sender and receiver pages, tutorial, FAQ, notifications and signed practice receipts you choose to share.</p></section>
+<section class="card"><h2>One-time or reusable</h2><p><strong>One-time</strong> creates a fresh address for one payment, then closes it forever after full withdrawal. <strong>Reusable</strong> keeps one address for regular payments, protected by a password-locked backup you control.</p></section>
+<section class="card warn"><h2>Honest status</h2><p>The current version is a practice demo for the transfer step while Heliax backend/indexer access is pending. No real money moves yet, and we do not fake transaction numbers.</p><p><a class="btn" href="./">Open VeilPay</a> <a class="btn secondary" href="./contact.html">Contact Us</a> <a class="btn secondary" href="./support.html">Get Support</a></p></section>
+</div>
+<footer class="site-footer" aria-label="VeilPay footer">
+<div class="footer-grid">
+<div class="footer-brand"><span class="logo">Veil<span>Pay</span></span>
+<p>Private payments on BNB Chain with AnomaPay. Built for the BNB Chain Privacy Hackathon, AnomaPay track.</p>
+<span class="footer-status"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-flask"></use></svg> Practice demo — no real money moves yet</span></div>
+<nav class="footer-col" aria-label="Product"><h3>Product</h3><ul>
+<li><a href="./">Home</a></li><li><a href="./#send">Send</a></li><li><a href="./#receive">Receive</a></li><li><a href="./#guide">Guide</a></li><li><a href="./#faq">FAQ</a></li></ul></nav>
+<nav class="footer-col" aria-label="Proof"><h3>Proof</h3><ul>
+<li><a href="./#receive">Who sees what</a></li><li><a href="./#guide">Signed practice receipts</a></li><li><a href="./#faq">Safety checks</a></li></ul></nav>
+<nav class="footer-col" aria-label="Company"><h3>Company</h3><ul>
+<li><a href="./about.html">About Us</a></li><li><a href="./contact.html">Contact Us</a></li><li><a href="./support.html">Support</a></li></ul></nav>
+<nav class="footer-col" aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="./privacy.html">Privacy Policy</a></li><li><a href="./terms.html">Terms of Use</a></li><li><a href="./disclaimer.html">Disclaimer</a></li></ul></nav>
+</div>
+<div class="footer-bottom"><span>© 2026 VeilPay. All rights reserved.</span><span class="practice">Practice status: transfer steps are simulated pending Heliax access.</span></div>
+<p class="footer-note">BNB Chain and AnomaPay are named to explain what VeilPay is built for; VeilPay is not claiming to be BNB Chain, Anoma or Heliax. Never send your private key, backup password, seed phrase or wallet password to anyone.</p>
+</footer><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script></body></html>
