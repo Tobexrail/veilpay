@@ -3,14 +3,14 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 const between = (a,b)=>html.slice(html.indexOf(a), html.indexOf(b));
-// Home: two big banners
-for (const n of ['id="home-view"','id="go-send"','icons.svg#vp-send','id="go-receive"','icons.svg#vp-receive','role-banner send','role-banner receive'])
-  assert(html.includes(n), `missing home banner: ${n}`);
+// Home: Sample E segmented hero (equal sender/receiver)
+for (const n of ['id="home-view"','id="go-send"','icons.svg#vp-send','id="go-receive"','icons.svg#vp-receive','id="seg-send"','id="seg-receive"','id="panel-send"','id="panel-receive"'])
+  assert(html.includes(n), `missing home hero: ${n}`);
 // Distinct pages
 assert(html.includes('id="receiver-view" hidden'), 'receiver page starts hidden');
 assert(html.includes('id="sender-view" hidden'), 'sender page starts hidden');
 const sender = between('id="sender-view"','id="faq"');
-const receiver = between('id="receiver-view"','</main>\n</div>');
+const receiver = between('id="receiver-view"','<footer');
 // Sender-only: manual + link entry, check/send/receipt; NO receiver tools
 for (const n of ['id="sender-link-input"','id="sender-open-link"','Open payment link','id="sender-manual-to"','id="sender-manual-amount"','id="sender-use-manual"','Use these details','Check address','Send money privately — practice (sender)','Back to home'])
   assert(sender.includes(n), `sender page missing: ${n}`);
