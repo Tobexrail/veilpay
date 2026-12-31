@@ -286,9 +286,16 @@ body.notif-drawer-open{overflow:hidden}
   .card{padding:20px 16px}
   .page-head{padding-top:28px}
   .page-head h1{font-size:30px;white-space:normal}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:18px 16px}
   .footer-brand{grid-column:1/-1}
-  .site-footer{margin-top:52px;padding-top:36px}
+  .footer-brand p{font-size:13.5px;line-height:1.5;margin-top:6px;max-width:none}
+  .footer-status{margin-top:10px;padding:5px 10px;font-size:12.5px}
+  .footer-col h3{font-size:12px;margin:0 0 4px}
+  .footer-col ul{gap:0}
+  .footer-col a,.footer-col button{width:100%;min-height:44px;padding:2px 0;font-size:14.5px}
+  .site-footer{margin-top:36px;padding-top:24px}
+  .footer-bottom{margin-top:18px;padding:14px 0 0;gap:6px 16px;font-size:12.5px;line-height:1.5}
+  .footer-note{font-size:12px;line-height:1.5;margin-top:8px}
   .notif-panel{width:min(360px,92vw);padding:76px 16px calc(28px + env(safe-area-inset-bottom))}
   .mode-selected{position:absolute;top:12px;right:12px;padding:4px 9px;font-size:11px}
   .mode-copy{padding-right:76px}
@@ -296,7 +303,6 @@ body.notif-drawer-open{overflow:hidden}
   .vp-install-actions button{flex:1}
 }
 @media(max-width:420px){
-  .footer-grid{grid-template-columns:1fr}
   .privacy-row{padding:16px}
   .tut-panel ol li{padding-left:56px}
 }
@@ -320,6 +326,7 @@ body.notif-drawer-open{overflow:hidden}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
+<link rel="stylesheet" href="./motion.css">
 <script src="./theme.js"></script>
 </head>
 <body>
@@ -810,5 +817,5 @@ body.notif-drawer-open{overflow:hidden}
 })();
 </script>
 <script type="module" src="./app.js"></script>
-</body>
+<script src="./chatbot.js?v=9" defer></script></body>
 </html>
