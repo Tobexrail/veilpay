@@ -82,7 +82,7 @@ ok(legalCss.includes('html[data-theme="dark"]{'), "legal dark variables");
 ok(legalCss.includes(".footer-grid"), "legal footer grid");
 
 // PWA cache refresh includes the new script.
-ok(sw.includes("veilpay-v12"), "service worker cache bumped");
+ok(sw.includes("veilpay-v13"), "service worker cache bumped");
 ok(sw.includes('"./theme.js"'), "theme script in app shell cache");
 
 console.log(`theme/footer: ${checks} checks passed`);
