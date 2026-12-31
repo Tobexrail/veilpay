@@ -348,6 +348,8 @@ html[data-theme="dark"] .footer-col a,html[data-theme="dark"] .footer-col button
 .amount-display.tick{animation:amt-tick .28s cubic-bezier(.34,1.45,.64,1)}
 @keyframes amt-tick{40%{transform:scale(1.045)}}
 .amount-sub{text-align:center;color:var(--muted);font-size:14px;font-weight:600;margin:0}
+.amount-error{text-align:center;color:var(--red,#b42318);font-size:14px;font-weight:750;margin:10px auto 0;max-width:440px}
+html[data-theme="dark"] .amount-error{color:#ff9b8a}
 .coin-chips{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .coin-chips button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;min-height:44px;padding:8px 20px;font-weight:750}
 .coin-chips button[aria-pressed="true"]{background:#0b3d2e;border-color:#0b3d2e;color:#fff}
@@ -471,8 +473,9 @@ html[data-theme="dark"] .stmt-row .s-ic{color:var(--gold-text)}
         <button id="seg-send" type="button" aria-pressed="false"><svg class="vp-icon" aria-hidden="true" focusable="false"><use href="./icons.svg#vp-send"></use></svg>Send · Pay a link</button>
       </div>
       <div class="hero-panel on" id="panel-receive">
-        <div class="amount-display" id="hero-amount-display" aria-live="polite"><span class="cur">$</span><span id="hero-amount-num">250</span></div>
+        <div class="amount-display" id="hero-amount-display" aria-live="polite"><span class="cur">$</span><span id="hero-amount-num">0</span></div>
         <p class="amount-sub">Amount to request · <span id="hero-coin-label">USDT</span> on BNB Chain</p>
+        <p class="amount-error" id="hero-amount-error" role="alert" hidden>Enter an amount above 0, then create your payment link.</p>
         <div class="coin-chips" role="group" aria-label="Coin type">
           <button type="button" data-hero-coin="USDT" aria-pressed="true">USDT</button>
           <button type="button" data-hero-coin="USDC" aria-pressed="false">USDC</button>
@@ -788,7 +791,7 @@ html[data-theme="dark"] .stmt-row .s-ic{color:var(--gold-text)}
       <p class="hint">Runs the safety check (checksum) so one wrong letter or number is caught before any payment.</p>
       <p id="validate-result"></p>
       <label for="amount">Amount</label>
-      <input id="amount" type="number" min="0" step="any" value="50">
+      <input id="amount" type="number" min="0" step="any" placeholder="0" inputmode="decimal">
       <label for="token">Coin type (token)</label>
       <select id="token"><option>USDT</option><option>USDC</option><option>BNB</option></select>
       <label for="note">Note (only sender and receiver see it)</label>
@@ -999,20 +1002,26 @@ html[data-theme="dark"] .stmt-row .s-ic{color:var(--gold-text)}
   segR.addEventListener("click", function () { setSeg(false); });
   segS.addEventListener("click", function () { setSeg(true); });
 
-  var amount = "250", touched = false, coin = "USDT";
+  var amount = "0", coin = "USDT";
   var numEl = document.getElementById("hero-amount-num");
   var dispEl = document.getElementById("hero-amount-display");
   function renderAmount() {
     numEl.textContent = amount === "" ? "0" : amount;
     dispEl.classList.remove("tick"); void dispEl.offsetWidth; dispEl.classList.add("tick");
   }
+  var amountError = document.getElementById("hero-amount-error");
+  function clearAmountError() {
+    if (amountError) amountError.hidden = true;
+    dispEl.removeAttribute("aria-invalid");
+  }
   document.getElementById("hero-keypad").addEventListener("click", function (e) {
     var b = e.target.closest("[data-key]"); if (!b) return;
     var k = b.getAttribute("data-key");
-    if (!touched && k !== "back") { amount = ""; touched = true; }
-    if (k === "back") amount = amount.slice(0, -1);
+    clearAmountError();
+    if (k === "back") amount = amount.length > 1 ? amount.slice(0, -1) : "0";
     else if (k === ".") { if (!amount.includes(".")) amount = (amount || "0") + "."; }
-    else if (amount.replace(".", "").length < 9) amount = (amount === "0" ? "" : amount) + k;
+    else if (amount.replace(".", "").length < 9) amount = (amount === "0" || amount === "" ? "" : amount) + k;
+    if (amount === "") amount = "0";
     renderAmount();
   });
   document.querySelectorAll("[data-hero-coin]").forEach(function (b) {
@@ -1038,6 +1047,15 @@ html[data-theme="dark"] .stmt-row .s-ic{color:var(--gold-text)}
   if (addrEl) new MutationObserver(applyPending).observe(addrEl, { childList: true, characterData: true, subtree: true });
   document.getElementById("hero-create-link").addEventListener("click", function () {
     var amt = parseFloat(amount) || 0;
+    if (!(amt > 0)) {
+      pendingHero = null;
+      if (amountError) amountError.hidden = false;
+      dispEl.setAttribute("aria-invalid", "true");
+      var firstKey = document.querySelector('#hero-keypad [data-key="1"]');
+      if (firstKey) firstKey.focus();
+      return;
+    }
+    clearAmountError();
     var note = document.getElementById("hero-note").value;
     pendingHero = { amt: amt, coin: coin, note: note };
     document.getElementById("go-receive").click();
